@@ -1,0 +1,5 @@
+import {config} from '../global_addons/config_service.js';
+import {q} from '../global_addons/db.js';
+import {matches} from './legendary_automation.js';
+import {recordCase,send} from './automod_logs_feature.js';
+export async function customGuard(m){const c=await config(m.guildId,'custom_guard');if(!c.enabled||!m.member||m.member.permissions.has('ManageMessages'))return false;for(const row of (await q('record.list',[m.guildId,'guard_rules'])).rows){const d=row.data;if(d.channel&&d.channel!==m.channelId||d.exemptRoles.some(x=>m.member.roles.cache.has(x))||!matches(d,m.content))continue;if(d.action!=='alert'&&m.deletable)await m.delete();if(d.action==='timeout'&&m.member.moderatable)await m.member.timeout(d.timeout*1000,'Nexus rule: '+d.name.slice(0,80));const id=await recordCase(m.guild,m.author.id,m.client.user.id,'custom_guard',d.name.slice(0,100));await send(m.guild,c.channel,'Custom rule '+d.name.slice(0,100)+' triggered · case #'+id+' · user '+m.author.id);return d.action!=='alert'}return false}

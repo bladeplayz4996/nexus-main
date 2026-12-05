@@ -1,0 +1,2704 @@
+NEXUS BOT — ULTIMATE MASTER DEVELOPMENT PROMPT V2.0
+BLUE GLASS • REAL DISCORD SYNC • COMPLETE BOT + DASHBOARD
+
+IMPLEMENTATION PRIORITY: Preserve every original feature, command, variable, file and development milestone. Parts 12–18 expand the original requirements, define individual settings, and take precedence on explicit contradictions. The target is a distinct Nexus-branded implementation inspired by the functional depth of existing utility bots, not a visually identical copy. All functionality must be real and connected.
+
+PART 01 — PROJECT OVERVIEW
+
+1. Project Introduction
+
+Project Name: Nexus Bot
+
+Description: Nexus is an all-in-one Discord utility bot inspired by the functionality, customization, dashboard experience, and engagement systems of established Discord bots.
+
+Nexus will combine the strongest feature concepts of:
+
+- Koya — Dashboard experience, customization, and general feature management.
+- Sapphire — Role connections and logging.
+- Dyno — Moderation, leveling, and tag systems.
+- Carl-bot — Triggers, automation, and reaction roles.
+- Dank Memer — Economy, entertainment, and interactive commands.
+- Maki — Engagement, economy, and community interaction.
+
+These bots will serve as functional and UX references. We will not copy their proprietary source code, branding, assets, or identity.
+
+2. Development Philosophy
+
+Our target is:
+
+- 40% established Discord utility-bot conventions.
+- 60% original Nexus identity, improvements, and implementation.
+
+Koya will be the primary reference for the dashboard experience and feature organization, while other bots will provide inspiration for their respective functionality.
+
+Important: The bot's name, branding, identity, and user-facing references must always use Nexus.
+
+3. Main Objectives
+
+Nexus must include:
+
+1. Complete Discord slash-command functionality.
+2. A responsive web dashboard for desktop and mobile.
+3. Discord OAuth2 account authentication.
+4. Automatic detection of servers where Nexus is installed.
+5. Server-specific configuration and permissions.
+6. Advanced moderation and security systems.
+7. Messaging and automation tools.
+8. Economy, shop, and leveling systems.
+9. Interactive mini-games and entertainment.
+10. Reusable global systems and a scalable architecture.
+
+The final objective is to build a complete, reliable, modular, and production-ready Discord utility bot.
+
+
+
+PART 02 — TECHNOLOGY STACK & CORE ARCHITECTURE
+
+1. Technology Stack
+
+Use the following technologies throughout development.
+
+- Bot Runtime: Node.js 22+
+- Programming Language: JavaScript (ES Modules)
+- Discord Framework: Discord.js v14
+- Dashboard Frontend: React.js
+- Dashboard Styling: CSS + Tailwind CSS
+- Dashboard Backend: Express.js
+- Database: MongoDB
+- Authentication: Discord OAuth2
+- API Architecture: REST API
+- Dashboard Preview: Live Discord Embed Renderer
+- Deployment: VPS / Docker
+- Package Manager: npm
+- Build Tool: Vite
+
+Important architecture note: PostgreSQL is the primary relational database. MongoDB is optional and must only be introduced when a specific feature genuinely benefits from document storage. Do not create conflicting database systems or duplicate sources of truth.
+
+2. Initial Project Structure
+
+NEXUS/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── README.md
+│
+├── bot/
+│   ├── index.js
+│   ├── global_addons/
+│   ├── commands/
+│   └── features/
+│
+├── dashboard/
+│   ├── api/
+│   └── interface/
+│       ├── layout/
+│       ├── shared/
+│       └── pages/
+│
+└── data/
+├── schemas/
+├── templates/
+└── assets/
+
+This is the initial skeleton. Create directories and files when their respective development steps begin. Do not create unnecessary empty files.
+
+3. Root Configuration
+
+The root directory must contain:
+
+- package.json — Dependencies and project scripts.
+- .env — Private environment configuration.
+- .env.example — Environment variable documentation.
+- .gitignore — Files excluded from version control.
+- README.md — Installation and development documentation.
+
+Never expose Discord tokens, OAuth secrets, database credentials, or API keys in frontend code or public repositories.
+
+
+
+PART 03 — GLOBAL FEATURES & ADD-ONS
+
+These systems must be reusable across the entire Nexus bot and dashboard.
+
+1. Global Plain Message Builder
+
+Create a reusable plain-text message editor supporting:
+
+- Normal text messages.
+- Discord Markdown.
+- Dynamic variables.
+- User, role, and channel mentions.
+- Message validation.
+- Character-limit validation.
+- Message preview.
+
+2. Global Advanced Embed Builder
+
+Create one reusable embed builder for every Nexus feature.
+
+It must support:
+
+- Custom embed color with HEX input and color picker.
+- Author name, icon, and URL.
+- Title and clickable title URL.
+- Description with Discord's supported character limits.
+- Footer text and footer icon.
+- Thumbnail and main image.
+- Multiple embed fields.
+- Inline field controls.
+- Timestamp.
+- Additional message content outside the embed.
+- Multiple embeds where Discord permits.
+- Markdown formatting.
+- Dynamic variable insertion.
+- Raw JSON import and export.
+- Save and load templates.
+
+Validate Discord API limits before sending messages. The description must follow Discord's actual 4,096-character limit rather than an arbitrary word limit.
+
+3. Smart Discord Mention Suggestions
+
+Whenever a user types @ or # inside a supported message editor:
+
+- Display available server members and roles for @.
+- Display available channels for #.
+- Allow selecting suggestions.
+- Insert the correct Discord mention syntax.
+- Support both plain-message and embed editors.
+
+4. Automatic Server Detection
+
+Nexus must automatically identify every Discord server where the bot has been added.
+
+The dashboard must display:
+
+- Server name.
+- Server icon.
+- Server ID.
+- Bot installation status.
+- User's server permissions.
+- Dashboard management availability.
+
+5. Discord Account Login
+
+Implement Discord OAuth2 authentication.
+
+After login:
+
+- Retrieve the authenticated user's Discord identity.
+- Retrieve their connected server list through authorized OAuth2 scopes.
+- Identify servers where Nexus is installed.
+- Check actual server permissions.
+- Display manageable servers.
+- Prevent unauthorized dashboard access.
+
+OAuth login alone must never grant server-management access.
+
+6. Permission-Based Access
+
+Only authorized administrators and managers should access protected dashboard features and commands.
+
+Support:
+
+- Server owner permissions.
+- Administrator permissions.
+- Configurable dashboard staff roles.
+- Configurable management roles.
+- Feature-specific permissions.
+- Command-specific permissions.
+- Channel and role restrictions.
+
+7. Global Configuration
+
+Every server must have independent settings.
+
+Shared global systems must support:
+
+- Configuration loading.
+- Configuration validation.
+- Configuration caching.
+- Safe database updates.
+- Feature enable/disable controls.
+- Error handling.
+- Permission checks.
+
+8. Global Add-on Files
+
+Create reusable files inside bot/global_addons/:
+
+- variable_parser.js
+- embed_renderer.js
+- permission_guard.js
+- cooldown_manager.js
+- error_logger.js
+
+Each file must have a clearly defined responsibility and reusable exports.
+
+Do not duplicate the same logic inside individual command files.
+
+
+PART 04 — COMPLETE DASHBOARD FEATURE SPECIFICATION
+
+The Nexus dashboard must contain the following nine main sections.
+
+1. GENERAL
+
+Main
+
+- Server overview.
+- Quick configuration.
+- Server switcher.
+- Server listing.
+- Global variables reference.
+
+Settings
+
+- Bot prefix.
+- Language.
+- Timezone.
+- Dashboard access.
+- Staff/admin roles.
+- Slash command management.
+- Built-in command enable/disable.
+- Command cooldowns.
+- Channel overrides.
+- Role overrides.
+
+Custom Profile
+
+- Custom bot name where supported.
+- Custom bot avatar where supported.
+- Bot bio/profile information.
+- Status and activity configuration.
+
+Respect Discord's application and bot identity limitations. Do not promise server-specific bot usernames or avatars where Discord does not support them.
+
+Role Connections
+
+- Linked roles.
+- Metadata conditions.
+- Role connection configuration.
+
+2. MESSAGING
+
+Announcements
+
+- Join welcome messages.
+- Welcome DMs.
+- Welcome image cards.
+- Leave messages.
+- Ban announcements.
+- Server boost announcements.
+
+Message Builder
+
+- Rich embed builder.
+- Title.
+- Description.
+- Color.
+- Image.
+- Thumbnail.
+- Footer.
+- Author.
+- Fields.
+
+Templates
+
+- Saved messages.
+- Saved embed templates.
+- Template editing.
+- Template deletion.
+
+Actions
+
+- Automated message actions.
+- Event triggers.
+- Conditional responses.
+
+Auto Responders
+
+- Keyword triggers.
+- Automatic replies.
+- Variables: {trigger}, {response}, {keyword}.
+
+Auto Threads
+
+- Automatic thread creation.
+- Channel configuration.
+- Variables: {thread.name}.
+
+Sticky Messages
+
+- Persistent bottom-of-channel messages.
+- Message replacement and reposting.
+- Channel configuration.
+
+Ticketing
+
+- Ticket creation panels.
+- Support roles.
+- Ticket categories.
+- Transcript generation.
+- Ticket closing and reopening.
+- Variables: {ticket.id}, {ticket.number}, {ticket.opener}.
+
+Giveaways
+
+- Prize configuration.
+- Duration.
+- Winner count.
+- Entry requirements.
+- Giveaway management.
+- Variables: {prize}, {winners}, {ends_at}.
+
+Forms
+
+- Application builder.
+- Custom questions.
+- Submission channels.
+- Form responses.
+- Variables: {form.answer}, {user.id}.
+
+Server Calendar
+
+- Scheduled events.
+- Automatic announcements.
+- Reminders.
+- Variables: {event.title}, {event.time}.
+
+Tags
+
+- Reusable quick-response tags.
+- Tag permissions.
+- Variables: {tag.name}.
+
+3. COMMANDS
+
+Custom Commands
+
+- Trigger names.
+- Response payloads.
+- Cooldowns.
+- Channel restrictions.
+- Role restrictions.
+- Variables: {user.mention}, {args}.
+
+Slash Commands
+
+- Command permissions.
+- Channel overrides.
+- Role overrides.
+- Enable/disable controls.
+- Cooldown configuration.
+
+4. SERVER ENGAGEMENT
+
+Levels
+
+- XP system.
+- Level-up announcements.
+- Role rewards.
+- Variables: {level}, {xp}, {rank}.
+
+Server Leaderboard
+
+- XP leaderboard.
+- Ranking.
+- Member statistics.
+
+Stats
+
+- Server activity.
+- Member statistics.
+- Engagement statistics.
+
+Temporary Voice
+
+- Join-to-create voice channels.
+- Temporary channel ownership.
+- Channel cleanup.
+- Variables: {vc.name}.
+
+Statistics Channels
+
+- Live member counters.
+- Boost counters.
+- Online counters.
+- Variables: {stat.value}, {member.count}.
+
+Starboard
+
+- Reaction emoji.
+- Star threshold.
+- Starboard channel.
+- Variables: {stars}, {message.link}.
+
+Birthdays
+
+- Birthday wishes.
+- Birthday roles.
+- Birthday configuration.
+- Variables: {birthday.user}.
+
+Voice Text Linking
+
+- Automatically link text channels to voice-channel sessions.
+
+5. ROLES
+
+Auto Roles
+
+- Join roles.
+- Delayed assignment.
+- Assignment rules.
+- Variables: {user.mention}, {role.name}.
+
+Reaction Roles
+
+- Emoji roles.
+- Button roles.
+- Dropdown roles.
+- Single-selection mode.
+- Multi-selection mode.
+- Variables: {user.mention}, {role.mention}.
+
+Temporary Roles
+
+- Timed roles.
+- Automatic expiry.
+- Variables: {role.duration}.
+
+Persistent Roles
+
+- Restore configured roles when members rejoin.
+
+Tag Role
+
+- Server tag role assignment.
+- Variables: {tag}.
+
+Factions
+
+- Faction setup.
+- Team roles.
+- Variables: {faction.name}.
+
+6. MODERATION
+
+Auto Nicks
+
+- Nickname sanitizer.
+- Forced nickname formatting.
+- Variables: {user.nick}.
+
+Anti-Nuke & Quarantine
+
+- Monitor sensitive administrative actions.
+- Monitor channel creation/deletion.
+- Monitor role creation/deletion.
+- Monitor bans and kicks.
+- Monitor webhook changes.
+- Monitor bot additions.
+- Monitor dangerous permission changes.
+- Monitor server name and vanity URL changes.
+- Configurable action limits.
+- Quarantine suspicious accounts.
+- Quarantine monitoring and protection.
+- Advanced configuration.
+
+Smart Backups & Restore
+
+- Manual server snapshots.
+- Scheduled snapshots.
+- Server settings backups.
+- Role backups.
+- Channel backups.
+- Emoji and sticker backups.
+- Ban-list snapshots where supported.
+- Restore and recovery workflows.
+- Automatic recovery suggestions.
+- Snapshot retention settings.
+
+Anti-Raid, Join Gate & Lockdowns
+
+- Default-avatar checks.
+- Account-age checks.
+- Suspicious account detection.
+- Invite-like username filters.
+- Username wildcard filters.
+- Unauthorized bot addition protection.
+- Join-raid detection.
+- Configurable timeout, kick, ban, or quarantine actions.
+- Channel lockdowns.
+- Role lockdowns.
+- Join lockdowns.
+- Invite lockdowns.
+- Server lockdowns.
+- Ping-raid lockdowns.
+- Panic Mode.
+- Heat Panic Mode.
+
+Verification System
+
+- Verify all new members or suspicious members.
+- Captcha verification.
+- Discord-side verification.
+- Web verification.
+- Instant verification.
+- Verified role assignment.
+- Role protection.
+- Custom verification flows.
+
+Heat Automod & Content Filters
+
+- Configurable heat-scoring system.
+- Character-count checks.
+- Newline and wall-of-text detection.
+- Inactivity and repetition factors.
+- Mention spam detection.
+- Emoji spam detection.
+- Zalgo detection.
+- Attachment, embed, and sticker rules.
+- Word blacklist.
+- Discord invite filtering.
+- NSFW link filtering.
+- Phishing and scam link detection.
+- Malicious link filtering.
+- Link-shortener inspection.
+- Advanced automod configuration.
+
+Permits, Rescue Key & Appeals
+
+- Custom permission levels.
+- Trusted-user whitelists.
+- Trusted-role whitelists.
+- Channel exemptions.
+- Action exemptions.
+- Authorized recovery controls.
+- Bulk purge up to Discord's applicable API limits.
+- User, bot, webhook, word, before, and after filters.
+- Member reports.
+- Appeals support.
+
+Honeypot
+
+- Honeypot trap channel.
+- Configurable punishment.
+- Variables: {honeypot.channel}.
+
+Moderation
+
+- Ban.
+- Kick.
+- Mute/timeout.
+- Softban.
+- Autoban.
+- DM user.
+- Required reason.
+- Variables: {moderator.mention}, {moderator.tag}, {target.mention}, {reason}, {duration}.
+
+Warnings
+
+- Warning system.
+- Warning thresholds.
+- Escalation rules.
+- Variables: {warns.count}.
+
+Moderation Cases
+
+- Case history.
+- Case lookup.
+- Moderation log channel.
+- Variables: {case.id}.
+
+Logs
+
+- Moderation logs.
+- Message delete/edit logs.
+- Bulk-delete logs.
+- Join/leave logs.
+- Role logs.
+- Channel logs.
+- Voice logs.
+- Variables: {author.tag}, {before.content}, {after.content}, {count}.
+
+Auto Delete & Auto Purge
+
+- Automatic deletion rules.
+- Scheduled purging.
+- Bulk purge configuration.
+
+Slowmode
+
+- Configurable channel slowmode.
+- Variables: {slowmode.delay}.
+
+7. SOCIAL FEEDS
+
+- YouTube notifications.
+- Twitch notifications.
+
+8. UTILITIES
+
+- LoveCalc.
+- Miscellaneous utilities.
+- Audit logs.
+- Detailed server audit history.
+
+9. ECONOMY ENGINE
+
+Master Settings & Currency
+
+- Enable/disable economy.
+- Currency name.
+- Currency symbol or emoji.
+- Starting wallet.
+- Starting bank balance.
+- Bank capacity.
+- Storage rules.
+- Variables: {wallet}, {bank}, {currency}, {user.mention}.
+
+Earning, Risk & Cooldowns
+
+- Work payouts.
+- Crime payouts.
+- Robbery payouts.
+- Success/failure rates.
+- Fine configuration.
+- Cooldown configuration.
+- Variables: {amount}, {cooldown}, {reason}, {fine}.
+
+Shop & Role Picker Builder
+
+- Add/edit shop items.
+- Item name.
+- Price.
+- Stock.
+- Description.
+- Image.
+- Role picker setup.
+- Selectable roles.
+- Single/multiple role selection.
+- Role removal and retention rules.
+- Custom items.
+- Inventory perks.
+- Variables: {item.name}, {item.price}, {role.name}, {stock}.
+
+Member Economy & Logs
+
+- View member wallets.
+- View bank balances.
+- Add/remove/reset coins.
+- Inventory viewer.
+- Transaction history.
+- Economy audit logs.
+
+
+
+PART 05 — DASHBOARD INTERFACE & NAVIGATION
+
+1. Overall Design Direction
+
+Build an original Nexus dashboard inspired primarily by Koya's dashboard layout and usability, with useful design conventions from Sapphire, Dyno, and Maki.
+
+Theme
+
+- Primary theme: Dark navy with restrained blue glass surfaces.
+- Primary accent: Nexus Electric Blue (#378BFF).
+- Secondary accent: Ice Blue (#82C0FF); dark navy/glass surfaces as specified in Part 14.
+- Sidebar: Collapsible.
+- Cards: Modern rounded cards.
+- Inputs: Consistent reusable form components.
+- Preview: Discord-style live embed preview.
+- Navigation: Organized feature categories and submenus.
+
+Do not copy another bot's exact branding, assets, or proprietary interface.
+
+2. Top Bar & Server Context Header
+
+Include:
+
+- Active server switcher dropdown.
+- Server selection and switching.
+- Responsive sidebar toggle.
+- Save/Discard Changes bar.
+- User profile menu.
+- Account information.
+- Documentation and support links.
+- Quick navigation to server listing.
+
+Display unsaved changes clearly.
+
+3. Left Sidebar
+
+Organize navigation into nine main sections:
+
+1. General
+   
+   - Main
+   - Settings
+   - Custom Profile
+   - Role Connections
+
+2. Messaging
+   
+   - Announcements
+     - Join
+     - Leave
+     - Ban
+     - Boost
+   - Message Builder
+   - Templates
+   - Actions
+   - Auto Responders
+   - Auto Threads
+   - Sticky Messages
+   - Ticketing
+   - Giveaways
+   - Forms
+   - Server Calendar
+   - Tags
+
+3. Commands
+   
+   - Custom Commands
+   - Slash Commands
+
+4. Server Engagement
+   
+   - Levels
+   - Server Leaderboard
+   - Stats
+   - Temporary Voice
+   - Statistics Channels
+   - Starboard
+   - Birthdays
+   - Voice Text Linking
+
+5. Roles
+   
+   - Auto Roles
+   - Reaction Roles
+   - Temporary Roles
+   - Persistent Roles
+   - Tag Role
+   - Factions
+
+6. Moderation
+   
+   - Auto Nicks
+   - Anti-Nuke & Quarantine
+   - Smart Backups & Restore
+   - Anti-Raid & Lockdowns
+   - Verification System
+   - Heat Automod & Filters
+   - Permits, Rescue Key & Appeals
+   - Honeypot
+   - Moderation
+   - Warnings
+   - Moderation Cases
+   - Logs
+   - Auto Delete & Auto Purge
+   - Slowmode
+
+7. Social Feeds
+   
+   - YouTube
+   - Twitch
+
+8. Utilities
+   
+   - LoveCalc
+   - Misc
+   - Audit Logs
+
+9. Economy Engine
+   
+   - Master Settings & Currency
+   - Earning, Risk & Cooldowns
+   - Shop & Role Picker Builder
+   - Member Economy & Logs
+
+4. Main Content Workspace
+
+Every feature page must contain:
+
+Header & Status Controls
+
+- Selected section and submenu title.
+- Short feature description.
+- Feature status indicator.
+- New/Beta status where applicable.
+- Enable/disable toggle.
+
+Input & Selection Controls
+
+- Channel dropdowns.
+- Role dropdowns.
+- Permission selectors.
+- Toggle switches.
+- Number inputs.
+- Text inputs.
+- Sliders.
+- Time and cooldown pickers.
+- Clickable variable chips.
+
+Builders, Cards & Modals
+
+- Rich message builder.
+- Embed builder.
+- Live Discord preview.
+- Shop item cards.
+- Role picker cards.
+- Rule cards.
+- Feed cards.
+- Command cards.
+- Edit, enable/disable, and delete controls.
+- Add-item modals.
+- Side drawers.
+- Template selection modals.
+
+Tables & Activity Views
+
+- Moderation cases.
+- Leaderboards.
+- Member balances.
+- Audit logs.
+- Economy transactions.
+- Activity history.
+
+5. Responsive Design
+
+Desktop
+
+- Persistent sidebar.
+- Server switcher in topbar.
+- Large configuration workspace.
+- Multi-column layouts where appropriate.
+- Live previews and tables.
+
+Mobile
+
+- Collapsible navigation drawer.
+- Compact server switcher.
+- Full-width configuration cards.
+- Mobile-friendly forms.
+- Responsive modals.
+- Touch-friendly buttons and controls.
+- Horizontally scrollable tables where necessary.
+
+6. Dashboard Functionality
+
+The dashboard must be functional, not merely a visual mockup.
+
+Every setting must:
+
+- Have a meaningful description.
+- Have an appropriate input control.
+- Display its current saved value.
+- Validate user input.
+- Support saving and discarding changes.
+- Update the correct server configuration.
+- Reflect changes in the bot after successful saving.
+
+Where useful, add tooltips and explanations for advanced options.
+
+
+
+PART 06 — NEXUS IN-APP COMMAND SYSTEM
+
+All commands must use Discord slash commands wherever possible. Prefix commands may be supported as an optional compatibility system.
+
+Commands must have correct permissions, argument validation, cooldowns, error handling, and response formatting.
+
+1. Moderation Commands
+
+Punishment Commands
+
+- /ban <user> [reason] — Permanently ban a member.
+- /unban <user_id> — Unban a user.
+- /softban <user> [reason] — Ban and unban a member with message deletion where supported.
+- /kick <user> [reason] — Remove a member.
+- /timeout <user> <duration> [reason] — Apply a temporary timeout.
+- /unmute <user> — Remove a timeout.
+
+Warning & Case Management
+
+- /warn <user> <reason> — Issue a warning.
+- /warnings <user> — View warning history.
+- /clearwarns <user> — Clear warnings.
+- /case <case_id> — View moderation case details.
+
+Channel Control
+
+- /purge <count> — Bulk-delete eligible messages within Discord's limits.
+- /slowmode <seconds> — Configure slowmode.
+- /lock — Lock the current channel.
+- /unlock — Unlock the current channel.
+
+2. Economy & Shop Commands
+
+Balance & Banking
+
+- /balance or /bal — View wallet and bank balances.
+- /deposit <amount/all> — Deposit coins into the bank.
+- /withdraw <amount/all> — Withdraw coins.
+
+Earning & Risk
+
+- /work — Earn coins with a cooldown.
+- /daily — Claim daily rewards.
+- /crime — Attempt a high-risk economy activity.
+- /hunt — Play a fictional animal-themed collection activity and earn rewards.
+- /fish catch — Catch virtual fish and earn coins.
+- /rob <user> — Attempt to steal virtual wallet coins under configured rules.
+- /give <user> <amount> — Transfer coins.
+- /slots — Play a virtual slot mini-game.
+- /flip — Play a virtual coin-flip game.
+- /bet — Play a configurable virtual betting mini-game.
+
+All economy games must use virtual currency, server-defined rules, and safe transaction handling.
+
+Shop & Role Purchase
+
+- /shop — Display available shop items.
+- /buy <item> — Purchase an item.
+- /inventory — View purchased items and roles.
+- /use <item> — Activate an inventory item.
+
+Role picker items must use buttons or dropdowns.
+
+Leaderboard & Administration
+
+- /richlist or /baltop — Display wealth rankings.
+- /credit <user> <amount> — Admin command to add currency.
+- /debit <user> <amount> — Admin command to remove currency.
+
+3. Mini-Games
+
+- /tictactoe @user — Interactive Tic-Tac-Toe.
+- /rps — Rock, Paper, Scissors against the bot or another member.
+- /connect4 — Connect Four.
+- /wordguess — Word guessing game.
+- /trivia — Trivia questions.
+- /8ball — Random response generator.
+- /td — Additional lightweight chat game.
+
+Games must have proper interaction handling, turn validation, timeout handling, and multiplayer session management.
+
+4. Animal Pictures & Fun Media
+
+- /dog
+- /cat
+- /fox
+- /panda
+- /bird
+- Additional animal commands.
+- /meme
+- /joke
+- /roast
+- /compliment
+- /avatar
+- /banner
+- /wanted
+
+Animal commands should use reliable image APIs or properly configured image sources.
+
+Fun responses must remain appropriate for general Discord communities.
+
+5. Random Color & Coloring
+
+- /color — Generate random HEX/RGB colors with a preview.
+- /colorrole — Assign a custom or random color role, subject to permissions.
+- /colorgrid — Display an interactive emoji-based color palette.
+
+6. Communication & Utility Commands
+
+- /afk [reason] — Set AFK status and notify users who mention the member.
+- /ping — Display bot latency.
+- /roll — Roll a random number.
+- /coinflip — Flip a virtual coin.
+- /pickteam — Divide members into teams.
+- /userinfo — View member information.
+- /serverinfo — View server information.
+
+7. Leveling & XP Commands
+
+Member Commands
+
+- /rank [user] — View rank, XP, and level.
+- /level [user] — View current level.
+- /levels — Display XP leaderboard.
+- /leaderboard — Display member rankings.
+- /rankcard — Customize rank card appearance.
+
+Admin Commands
+
+- /addxp <user> <amount>
+- /removexp <user> <amount>
+- /setlevel <user> <level>
+- /resetxp <user|all>
+
+Administrative commands must have appropriate permission checks and audit logging.
+
+8. Standard Member Utility Commands
+
+- /userinfo [user] — Roles, join date, and member details.
+- /serverinfo — Server information, member count, and boosts.
+- /avatar [user] — Display high-resolution avatar.
+- /banner [user] — Display profile banner where available.
+- /roleinfo <role> — Role ID, color, and permissions.
+- /afk [reason] — Manage AFK status.
+- /ping — Display latency.
+- /help [command] — Display command documentation.
+
+9. Command Architecture
+
+Keep command files thin.
+
+Each command should:
+
+1. Receive the interaction.
+2. Validate arguments.
+3. Call the relevant feature logic.
+4. Send the appropriate response.
+
+Core logic must remain in bot/features/ and shared utilities must remain in bot/global_addons/.
+
+
+
+PART 07 — GLOBAL DYNAMIC VARIABLES SYSTEM
+
+Create one centralized variable parser used throughout Nexus.
+
+Variables must work in supported message builders, embeds, welcome messages, announcements, auto responders, tickets, giveaways, forms, commands, moderation logs, economy responses, and other applicable modules.
+
+1. User & Member Variables
+
+- {user.mention} — Member mention.
+- {user.username} — Username.
+- {user.tag} — Discord user display/handle.
+- {user.id} — Unique Discord user ID.
+- {user.avatar} — Avatar URL.
+- {user.nick} — Current server nickname.
+- {user1} — First selected user.
+- {user2} — Second selected user.
+- {percent} — Percentage value.
+
+2. Server & Channel Variables
+
+- {server.name} — Server name.
+- {server.id} — Server ID.
+- {server.memberCount} — Total member count.
+- {member.count} — Total member count.
+- {server.onlineCount} — Online member count when available.
+- {server.boosts} — Server boost count.
+- {channel.mention} — Channel mention.
+- {channel.name} — Channel name.
+- {vc.name} — Voice channel name.
+
+3. Role & Faction Variables
+
+- {role.name} — Role name.
+- {role.mention} — Role mention.
+- {role.duration} — Temporary role duration.
+- {faction.name} — Faction/team name.
+- {color.role} — Color role name or value.
+
+4. Bot, Command & Message Variables
+
+- {bot.name} — Bot name.
+- {bot.ping} — Bot latency.
+- {prefix} — Server prefix.
+- {command.name} — Triggered command name.
+- {args} — Command arguments.
+- {trigger} — Auto-responder trigger.
+- {keyword} — Matched keyword.
+- {response} — Auto-response content.
+- {tag.name} — Tag name.
+- {thread.name} — Thread name.
+- {embed.title} — Embed title.
+- {message.content} — Message content.
+- {before.content} — Previous message content.
+- {after.content} — Updated message content.
+- {author.tag} — Message author's tag.
+- {message.link} — Original message link.
+- {count} — Affected item count.
+
+5. Moderation & Security Variables
+
+- {case.id} — Moderation case ID.
+- {moderator.mention} — Moderator mention.
+- {moderator.tag} — Moderator tag.
+- {target.mention} — Target member mention.
+- {reason} — Action reason.
+- {duration} — Punishment duration.
+- {warns.count} — Warning count.
+- {violation.type} — Violation category.
+- {honeypot.channel} — Honeypot channel.
+- {slowmode.delay} — Slowmode delay.
+
+6. Economy & Leveling Variables
+
+- {wallet} — Wallet balance.
+- {bank} — Bank balance.
+- {currency} — Currency name or symbol.
+- {amount} — Transaction amount.
+- {fine} — Failure penalty.
+- {cooldown} — Remaining cooldown.
+- {level} — Current level.
+- {xp} — Current XP.
+- {rank} — Leaderboard rank.
+- {points} — Server points.
+- {stars} — Starboard reaction count.
+- {item.name} — Shop item name.
+- {item.price} — Shop item price.
+- {stock} — Remaining stock.
+
+7. Events, Tickets, Giveaways & Forms
+
+- {ticket.id} — Ticket ID.
+- {ticket.number} — Ticket number.
+- {ticket.opener} — Ticket creator.
+- {prize} — Giveaway prize.
+- {winners} — Giveaway winners or winner count.
+- {ends_at} — End time.
+- {form.answer} — Form answer.
+- {event.title} — Event title.
+- {event.time} — Event time.
+- {birthday.user} — Birthday member.
+- {game.winner} — Mini-game winner.
+- {stat.value} — Statistics channel value.
+
+8. Social Feed Variables
+
+- {platform} — Platform name, such as YouTube, Twitch, Kick, Reddit, TikTok, Bluesky, or RSS.
+- {creator.name} — Creator/channel name.
+- {title} — Video, stream, post, or release title.
+- {url} — Direct URL.
+- {artist.name} — Artist or release name.
+
+9. Variable Parser Requirements
+
+The parser must:
+
+- Support all registered variables.
+- Resolve variables using the correct event context.
+- Support variables in messages and embeds.
+- Handle unavailable values gracefully.
+- Prevent undefined values from appearing as raw output.
+- Validate variable availability for each feature.
+- Prevent unauthorized data exposure.
+- Support adding future variables without rewriting existing modules.
+
+Use a centralized variable registry and context-aware resolution system.
+
+Do not assume every variable is available in every event. Provide feature-specific variable documentation.
+
+
+
+PART 08 — NEXUS ADVANCED MESSAGE & EMBED BUILDER
+
+Build a reusable, advanced message and embed editor that can be accessed by all applicable Nexus modules.
+
+1. Message & Header Blocks
+
+Message Content
+
+- Normal text above or alongside embeds.
+- Discord Markdown.
+- Dynamic variables.
+- User, role, and channel mentions.
+
+Author
+
+- Author name.
+- Author URL.
+- Author icon URL.
+
+Title
+
+- Title text.
+- Optional clickable title URL.
+
+Accent Color
+
+- HEX color input.
+- Visual color picker.
+- Preset colors.
+- Custom color selection.
+
+2. Body & Structured Data
+
+Description
+
+- Rich text editor.
+- Markdown support.
+- Dynamic variables.
+- Discord character-limit validation.
+
+Fields
+
+Each field must support:
+
+- Field name.
+- Field value.
+- Inline toggle.
+- Add/remove controls.
+- Reordering controls.
+- Field validation.
+
+Support multiple fields within Discord's embed limits.
+
+3. Media & Footer Blocks
+
+Thumbnail
+
+- Small top-right image.
+- Custom image URL.
+- Dynamic image URL, such as {user.avatar}.
+
+Main Image
+
+- Large embed image.
+- Custom image URL.
+- Image preview.
+
+Footer
+
+- Footer text.
+- Footer icon URL.
+- Timestamp toggle.
+
+4. Builder Interface
+
+Include:
+
+- Live Discord-style embed preview.
+- Variable insertion chips.
+- Multi-embed tabs.
+- Template save/load.
+- Duplicate embed.
+- Delete embed.
+- Reset editor.
+- Raw JSON import.
+- Raw JSON export.
+- Input validation.
+- Error messages.
+
+5. Editor Behavior
+
+The editor must update the preview immediately when fields change.
+
+Separate plain-message editing from embed editing while allowing both to be combined when supported.
+
+Provide reusable builder components so messaging, announcements, tickets, giveaways, moderation logs, and custom commands use the same rendering system.
+
+6. Discord API Compatibility
+
+Respect Discord's actual message and embed limits.
+
+Validate:
+
+- Content length.
+- Embed title length.
+- Description length.
+- Field name/value lengths.
+- Total embed text length.
+- Number of fields.
+- Number of embeds.
+- Image URL validity.
+
+Ensure the renderer generates valid Discord API payloads.
+
+The preview must closely represent the actual Discord message appearance.
+
+
+
+PART 09 — NEXUS COMPLETE FOLDER STRUCTURE & FILE DICTIONARY
+
+Maintain the requested architecture and add files as each development step requires them.
+
+NEXUS/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── README.md
+│
+├── bot/
+│   ├── index.js
+│   │
+│   ├── global_addons/
+│   │   ├── variable_parser.js
+│   │   ├── embed_renderer.js
+│   │   ├── permission_guard.js
+│   │   ├── cooldown_manager.js
+│   │   └── error_logger.js
+│   │
+│   ├── commands/
+│   │   ├── moderation_cmds.js
+│   │   ├── economy_cmds.js
+│   │   ├── shop_cmds.js
+│   │   ├── leveling_cmds.js
+│   │   ├── games_cmds.js
+│   │   ├── fun_color_cmds.js
+│   │   └── utility_cmds.js
+│   │
+│   └── features/
+│       ├── security_nuke_feature.js
+│       ├── raid_verify_feature.js
+│       ├── automod_logs_feature.js
+│       ├── messaging_events_feature.js
+│       ├── roles_engagement_feature.js
+│       ├── economy_shop_feature.js
+│       └── social_feeds_feature.js
+│
+├── dashboard/
+│   ├── api/
+│   │   ├── server.js
+│   │   ├── auth_routes.js
+│   │   ├── guild_routes.js
+│   │   └── economy_routes.js
+│   │
+│   └── interface/
+│       ├── index.html
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── layout/
+│       │   ├── topbar_ui.jsx
+│       │   └── sidebar_nav_ui.jsx
+│       │
+│       ├── shared/
+│       │   ├── embed_builder_ui.jsx
+│       │   ├── role_picker_ui.jsx
+│       │   └── data_table_ui.jsx
+│       │
+│       └── pages/
+│           ├── general_ui.jsx
+│           ├── messaging_ui.jsx
+│           ├── commands_ui.jsx
+│           ├── engagement_ui.jsx
+│           ├── roles_ui.jsx
+│           ├── moderation_ui.jsx
+│           ├── social_feeds_ui.jsx
+│           ├── utilities_ui.jsx
+│           └── economy_engine_ui.jsx
+│
+├── data/
+│   ├── schemas/
+│   ├── templates/
+│   └── assets/
+
+1. Bot Core
+
+bot/index.js
+
+Responsible for:
+
+- Initializing the Discord client.
+- Loading commands.
+- Loading feature modules.
+- Registering event listeners.
+- Initializing database connections.
+- Starting the bot runtime.
+
+2. Global Add-ons
+
+variable_parser.js
+
+Centralized dynamic variable registration and resolution.
+
+embed_renderer.js
+
+Reusable Discord message and embed payload generation.
+
+permission_guard.js
+
+Centralized permission, role, channel, and command validation.
+
+cooldown_manager.js
+
+Shared cooldown and rate-limit management.
+
+error_logger.js
+
+Unified error reporting, application logging, and audit dispatch.
+
+3. Command Files
+
+moderation_cmds.js
+
+Ban, unban, softban, kick, timeout, warnings, purge, lock, and moderation commands.
+
+economy_cmds.js
+
+Balance, banking, work, crime, robbery, transfers, and leaderboard commands.
+
+shop_cmds.js
+
+Shop, purchases, inventory, and role picker interactions.
+
+leveling_cmds.js
+
+Rank, leaderboard, XP, and administrative leveling commands.
+
+games_cmds.js
+
+Tic-Tac-Toe, RPS, Connect Four, word guessing, trivia, and other games.
+
+fun_color_cmds.js
+
+Animal pictures, memes, jokes, fun commands, random colors, and color roles.
+
+utility_cmds.js
+
+Server information, user information, avatars, AFK, ping, teams, and help.
+
+4. Feature Files
+
+security_nuke_feature.js
+
+Anti-nuke, quarantine, security monitoring, backups, and restoration logic.
+
+raid_verify_feature.js
+
+Join gates, anti-raid detection, verification, and lockdown logic.
+
+automod_logs_feature.js
+
+Heat automod, content filters, warnings, moderation cases, and event logs.
+
+messaging_events_feature.js
+
+Welcome messages, announcements, auto responders, tickets, giveaways, and messaging automation.
+
+roles_engagement_feature.js
+
+Auto roles, reaction roles, temporary roles, persistent roles, XP, starboard, temporary voice, and engagement systems.
+
+economy_shop_feature.js
+
+Wallets, banking, earning logic, transactions, shop inventory, purchases, and role rewards.
+
+social_feeds_feature.js
+
+YouTube, Twitch, and additional creator-platform notification systems.
+
+5. Dashboard API
+
+server.js
+
+Express application initialization, middleware, routes, and server startup.
+
+auth_routes.js
+
+Discord OAuth2 login, callbacks, session management, and authentication.
+
+guild_routes.js
+
+Guild listing, server access validation, configuration retrieval, and configuration updates.
+
+economy_routes.js
+
+Economy settings, shop management, role pickers, balances, and transaction APIs.
+
+6. Dashboard Interface
+
+layout/
+
+- topbar_ui.jsx — Server switcher, save/discard controls, and profile menu.
+- sidebar_nav_ui.jsx — Main navigation and submenu management.
+
+shared/
+
+- embed_builder_ui.jsx — Reusable embed editor and preview.
+- role_picker_ui.jsx — Role selection and picker configuration.
+- data_table_ui.jsx — Reusable tables for logs, cases, balances, and leaderboards.
+
+pages/
+
+- general_ui.jsx — General settings and server profile.
+- messaging_ui.jsx — Announcements and messaging features.
+- commands_ui.jsx — Custom commands and slash command settings.
+- engagement_ui.jsx — Levels, statistics, and engagement.
+- roles_ui.jsx — Role management.
+- moderation_ui.jsx — Moderation and security.
+- social_feeds_ui.jsx — Social notifications.
+- utilities_ui.jsx — Utility features and audit logs.
+- economy_engine_ui.jsx — Economy settings, shop, and member balances.
+
+7. Data Directory
+
+schemas/
+
+Store database schemas, validation definitions, and data models for:
+
+- Guild configurations.
+- User profiles.
+- Wallets and banks.
+- Shop items.
+- Inventory.
+- Moderation cases.
+- Warnings.
+- Backups.
+- Tickets.
+- Giveaways.
+- XP and leveling.
+- Custom commands.
+- Templates.
+
+templates/
+
+Store reusable default configurations:
+
+- Welcome messages.
+- Announcement embeds.
+- Moderation messages.
+- Work/crime responses.
+- Giveaway templates.
+- Verification presets.
+- Economy presets.
+
+assets/
+
+Store:
+
+- Static images.
+- Badges.
+- Icons.
+- Color swatches.
+- Rank card resources.
+
+8. File Creation Rules
+
+- Create complete working files, not empty placeholders.
+- Keep command handlers thin.
+- Put core logic inside feature modules.
+- Put shared logic inside global_addons.
+- Keep schemas consistent.
+- Use reusable components.
+- Avoid unnecessary duplicate files.
+- Update the folder structure whenever new required files are introduced.
+- Maintain a file dictionary explaining each file's responsibility.
+
+
+
+PART 10 — NEXUS ARCHITECTURE RULES & DEVELOPMENT STANDARDS
+
+These rules must be followed throughout the entire development process.
+
+1. Modular Architecture
+
+- Keep command files thin.
+- Store business logic inside feature files.
+- Store reusable functionality inside global_addons.
+- Use reusable dashboard components.
+- Avoid duplicate logic.
+- Maintain clear separation between bot, API, database, and frontend.
+
+2. Database Architecture
+
+Every Discord server must have independent configuration.
+
+Implement:
+
+- Server-specific settings.
+- Server-specific feature configurations.
+- User-specific economy data.
+- Server-specific XP data.
+- Moderation history.
+- Transaction history.
+- Templates and saved messages.
+- Security and backup records.
+
+Use PostgreSQL as the primary database.
+
+Use proper relational constraints, indexes, migrations, and transactions.
+
+3. Global Variable System
+
+- Use one centralized variable parser.
+- Register variables in a consistent format.
+- Support feature-specific variable contexts.
+- Validate missing or unavailable values.
+- Maintain documentation for every variable.
+
+4. Global Message System
+
+- Use one reusable embed renderer.
+- Use one reusable message validation system.
+- Keep plain-message and embed editing separate where appropriate.
+- Reuse message builders across all applicable features.
+- Ensure generated payloads are Discord API compatible.
+
+5. Permission Architecture
+
+Centralize all permission checks.
+
+Before applying any protected action, validate:
+
+- User permissions.
+- Bot permissions.
+- Role hierarchy.
+- Channel restrictions.
+- Role restrictions.
+- Dashboard access.
+- Feature-specific permissions.
+- Command-specific overrides.
+
+Never trust frontend permission checks alone. Repeat authorization checks on the backend and in the bot where appropriate.
+
+6. Cooldown & Rate Limit Architecture
+
+Use shared cooldown management.
+
+Support:
+
+- Global cooldowns.
+- Per-user cooldowns.
+- Per-command cooldowns.
+- Per-server cooldowns.
+- Feature-specific cooldowns.
+- API rate-limit handling.
+
+Respect Discord's own rate limits.
+
+7. Economy Safety
+
+Economy operations must use safe, atomic database transactions.
+
+Before applying transactions, validate:
+
+- User balance.
+- Bank capacity.
+- Transfer amount.
+- Shop stock.
+- Item availability.
+- Purchase eligibility.
+- Cooldown.
+- Duplicate transaction prevention.
+
+Prevent negative balances, duplicate purchases, and inconsistent inventory.
+
+Record economy changes in an auditable transaction ledger.
+
+8. Dashboard Architecture
+
+- Use reusable React components.
+- Keep frontend and backend responsibilities separate.
+- Validate all configuration changes.
+- Support save/discard behavior.
+- Display loading and error states.
+- Handle API failures.
+- Keep server configurations isolated.
+- Synchronize dashboard settings with bot feature logic.
+
+9. Discord OAuth2 Authentication
+
+Implement:
+
+- Discord OAuth2 authorization.
+- Secure callback handling.
+- Server-side sessions.
+- Secure cookies.
+- CSRF protection.
+- Session expiration.
+- Logout.
+- Permission verification.
+- Server listing.
+- Bot installation detection.
+
+Only show servers that the authenticated user is authorized to manage.
+
+10. Configuration Management
+
+Every feature should have:
+
+- Enable/disable control wherever applicable.
+- Configuration schema.
+- Default settings.
+- Input validation.
+- Permission requirements.
+- Cooldown settings where relevant.
+- Error handling.
+- Documentation.
+- Safe database persistence.
+
+11. Security & Reliability
+
+- Never expose private tokens.
+- Validate API inputs.
+- Sanitize user-generated content where appropriate.
+- Protect sensitive routes.
+- Implement rate limiting.
+- Log important administrative actions.
+- Handle Discord API failures.
+- Prevent duplicate event processing.
+- Use appropriate database indexes.
+- Implement graceful shutdown.
+- Keep secrets in environment variables.
+
+12. Code Quality
+
+All generated code must:
+
+- Use JavaScript ES Modules.
+- Follow consistent naming conventions.
+- Use asynchronous error handling.
+- Include useful comments where necessary.
+- Avoid unnecessary dependencies.
+- Be modular and maintainable.
+- Be compatible with the selected technology versions.
+
+13. Feature Completion Standard
+
+A feature is not complete merely because its interface or command exists.
+
+A feature must include:
+
+1. Database/schema support where required.
+2. Core business logic.
+3. Permission validation.
+4. Input validation.
+5. Bot event or command integration.
+6. Dashboard integration where applicable.
+7. API integration where applicable.
+8. Error handling.
+9. Testing.
+10. Documentation.
+
+14. Important Development Rules
+
+1. Every server has independent configuration.
+2. Dashboard access depends on actual Discord server permissions.
+3. Nexus automatically identifies servers where it is installed.
+4. Dashboard changes must be validated before saving.
+5. Every applicable feature supports enable/disable controls.
+6. Commands must reuse feature logic.
+7. Dashboard settings must connect to real backend functionality.
+8. Do not create fake buttons or nonfunctional settings.
+9. Never silently skip requested functionality.
+10. Maintain consistency between database, bot, API, and dashboard.
+
+15. Discord API Limitations
+
+Use actual Discord API capabilities and permission requirements.
+
+If a requested feature is restricted by Discord:
+
+- Explain the limitation.
+- Implement the closest supported alternative.
+- Never pretend unsupported functionality works.
+- Document required bot intents and permissions.
+
+16. Development Quality
+
+Prioritize:
+
+- Reliability.
+- Security.
+- Performance.
+- Scalability.
+- Maintainability.
+- Responsive UI.
+- Low-latency event processing.
+- Efficient database queries.
+
+Do not sacrifice security or reliability simply to increase feature count.
+
+
+
+PART 11 — NEXUS BOT DEVELOPMENT ROADMAP
+
+We are officially beginning development of Nexus.
+
+Development must follow the sequence below.
+
+Work on one step at a time. Complete and statically verify each step before moving to the next; formal tests are run in a separate copied project after implementation, as specified by the owner and Part 12.
+
+Do not skip steps or generate the entire project in one response.
+
+STEP 01 — Project Foundation & Root Configuration
+
+Implement:
+
+- Project initialization.
+- Root folder structure.
+- package.json.
+- Environment configuration.
+- .gitignore.
+- README.md.
+- Dependency installation.
+- Initial development scripts.
+
+Completion requirement:
+The project must initialize successfully with the selected Node.js environment.
+
+STEP 02 — Bot Core, Discord Client & Event Loader
+
+Implement:
+
+- Discord.js client.
+- Bot startup.
+- Gateway intents.
+- Event loader.
+- Command loader.
+- Error handling.
+- Ready initialization.
+- Graceful shutdown.
+
+Completion requirement:
+Nexus must connect to Discord and initialize its core runtime successfully.
+
+STEP 03 — Database Architecture & Schemas
+
+Implement:
+
+- PostgreSQL connection.
+- Database initialization.
+- Migration system.
+- Guild configuration schema.
+- User schema.
+- Economy schema.
+- XP schema.
+- Moderation schema.
+- Shop schema.
+- Backup schema.
+- Other required data models.
+
+Completion requirement:
+Database connections, migrations, and CRUD operations must work correctly.
+
+STEP 04 — Global Add-ons & Variable Parser
+
+Implement:
+
+- Global variable registry.
+- Variable parser.
+- Context-aware resolution.
+- Permission guard.
+- Cooldown manager.
+- Error logger.
+- Shared helper functions.
+
+Completion requirement:
+All registered variables and shared helpers must work through reusable interfaces.
+
+STEP 05 — Global Message & Advanced Embed Builder
+
+Implement:
+
+- Plain-message editor.
+- Advanced embed renderer.
+- Embed validation.
+- HEX color picker.
+- Author and footer components.
+- Image and thumbnail support.
+- Embed fields.
+- Variable insertion.
+- Live Discord preview.
+- JSON import/export.
+- Template compatibility.
+
+Completion requirement:
+The same builder and renderer must be reusable across Nexus modules.
+
+STEP 06 — Messaging Modules & Automation
+
+Implement:
+
+- Welcome messages.
+- Leave messages.
+- Ban announcements.
+- Boost announcements.
+- Welcome DMs.
+- Image cards.
+- Message templates.
+- Auto responders.
+- Auto threads.
+- Sticky messages.
+- Tickets.
+- Giveaways.
+- Forms.
+- Server calendar.
+- Tags.
+- Automated actions.
+
+Completion requirement:
+Messaging modules must operate through real Discord events, interactions, and stored configurations.
+
+STEP 07 — Custom Commands & Command Manager
+
+Implement:
+
+- Custom command engine.
+- Trigger system.
+- Response payloads.
+- Command permissions.
+- Cooldowns.
+- Channel restrictions.
+- Role restrictions.
+- Slash command registration.
+- Built-in command manager.
+- Member and administrator command library.
+
+Completion requirement:
+Commands must be configurable and use shared feature logic.
+
+STEP 08 — Roles, Engagement, Fun Commands & Mini-Games
+
+Implement:
+
+- Auto roles.
+- Reaction roles.
+- Temporary roles.
+- Persistent roles.
+- Factions.
+- Tag roles.
+- XP and leveling.
+- Rank cards.
+- Leaderboards.
+- Starboard.
+- Birthdays.
+- Temporary voice.
+- Voice-text linking.
+- Animal commands.
+- Fun commands.
+- Color commands.
+- Mini-games.
+- Member interaction features.
+
+Completion requirement:
+Role and engagement systems must be functional and server-specific.
+
+STEP 09 — Moderation Engine & Advanced Automod
+
+Implement:
+
+- Ban, kick, timeout, and softban.
+- Warnings.
+- Moderation cases.
+- Moderation logs.
+- Auto moderation.
+- Spam detection.
+- Mention protection.
+- Invite filtering.
+- Phishing/scam link filtering.
+- Honeypot.
+- Slowmode.
+- Auto purge.
+- Moderation permissions.
+
+Completion requirement:
+Moderation actions must have permission validation, audit records, and safe failure handling.
+
+STEP 10 — Advanced Security, Backups & Recovery
+
+Implement:
+
+- Anti-nuke monitoring.
+- Quarantine.
+- Quarantine protection.
+- Anti-raid.
+- Join gate.
+- Verification.
+- Lockdowns.
+- Panic Mode.
+- Smart backups.
+- Scheduled snapshots.
+- Restore system.
+- Recovery controls.
+- Security audit logs.
+- Rescue key and permits.
+
+Completion requirement:
+Security systems must be tested against simulated events and documented Discord API limitations.
+
+STEP 11 — Advanced Economy Engine & Custom Shop
+
+Implement:
+
+- Wallet.
+- Bank.
+- Currency settings.
+- Work.
+- Daily rewards.
+- Crime.
+- Robbery.
+- Hunting.
+- Fishing.
+- Transfers.
+- Virtual mini-games.
+- Shop management.
+- Custom shop items.
+- Role picker.
+- Inventory.
+- Item activation.
+- Admin credit/debit.
+- Economy transaction logs.
+- Leaderboards.
+
+Completion requirement:
+All economy operations must use safe atomic transactions and prevent inconsistent balances.
+
+STEP 12 — Utilities & Social Feed Notifications
+
+Implement:
+
+- General utility commands.
+- Server information.
+- User information.
+- AFK.
+- Avatar and banner.
+- Role information.
+- Team picker.
+- YouTube notifications.
+- Twitch notifications.
+- Additional supported creator-platform feeds.
+- Audit logs.
+
+Completion requirement:
+Utilities and feed notifications must use reliable data sources and handle API failures.
+
+STEP 13 — Discord OAuth2 Authentication
+
+Implement:
+
+- Discord login.
+- OAuth2 callback.
+- User identity.
+- Session management.
+- Secure cookies.
+- CSRF protection.
+- Logout.
+- Permission verification.
+
+Completion requirement:
+Users must be able to authenticate securely using Discord.
+
+STEP 14 — Dashboard API & Automatic Server Detection
+
+Implement:
+
+- Express API.
+- Authentication middleware.
+- Guild listing.
+- Bot installation detection.
+- Manageable server filtering.
+- Guild configuration API.
+- Feature configuration API.
+- Command settings API.
+- Economy API.
+- API validation.
+- Error responses.
+
+Completion requirement:
+Authenticated users must only access servers and settings they are authorized to manage.
+
+STEP 15 — Dashboard Layout & Responsive UI
+
+Implement:
+
+- Nexus dark navy/glass theme.
+- Electric blue accents and accessible focus states (Part 14).
+- Topbar.
+- Server switcher.
+- Collapsible sidebar.
+- Nine main navigation sections.
+- Submenus.
+- Main content workspace.
+- Responsive desktop layout.
+- Responsive mobile layout.
+- Reusable cards.
+- Inputs and dropdowns.
+- Modals and drawers.
+- Tables.
+- Save/discard system.
+
+Completion requirement:
+The dashboard must be visually consistent, responsive, and fully navigable.
+
+STEP 16 — Functional Dashboard Modules & Feature Synchronization
+
+Connect every dashboard module to the actual bot features and database.
+
+Implement:
+
+- General settings.
+- Messaging configuration.
+- Embed builder.
+- Templates.
+- Custom commands.
+- Engagement.
+- Role management.
+- Moderation.
+- Security.
+- Social feeds.
+- Utilities.
+- Economy engine.
+
+Every setting must have:
+
+- A working input.
+- A description.
+- Validation.
+- A save operation.
+- Database persistence.
+- Bot-side synchronization.
+- Permission checks.
+- Appropriate error handling.
+
+Completion requirement:
+Dashboard controls must operate real Nexus functionality rather than displaying placeholder interfaces.
+
+STEP 17 — Testing & Security Auditing
+
+Perform:
+
+- Unit testing.
+- Integration testing.
+- Discord command testing.
+- API testing.
+- OAuth2 testing.
+- Database testing.
+- Permission testing.
+- Role hierarchy testing.
+- Economy transaction testing.
+- Dashboard responsiveness testing.
+- Security testing.
+- Error handling tests.
+- Performance testing.
+
+Fix discovered issues before deployment.
+
+Completion requirement:
+All critical systems must pass their relevant tests, and unresolved limitations must be documented.
+
+STEP 18 — Deployment & Production Optimization
+
+Implement:
+
+- VPS deployment.
+- Docker configuration.
+- Production environment variables.
+- Database production setup.
+- Process management.
+- Logging.
+- Monitoring.
+- Backup scheduling.
+- Error reporting.
+- Restart policies.
+- Performance optimization.
+- Deployment documentation.
+
+Completion requirement:
+Nexus must be ready for stable production deployment.
+
+---
+
+FINAL DEVELOPMENT INSTRUCTIONS
+
+1. Follow all 18 development steps in order.
+2. Work on only one development step at a time; continue autonomously to the next step after satisfying its development checklist.
+3. Never skip a requested feature silently.
+4. Provide complete code for each requested file.
+5. Divide large files into smaller copyable pieces when necessary.
+6. Mention the exact file path before providing its code.
+7. Explain where each file belongs.
+8. Keep the folder structure updated.
+9. Maintain consistent naming across all files.
+10. Do not rewrite working files unnecessarily.
+11. Perform safe development verification at each step and formal test execution after implementation in the dedicated copied testing project (see Part 12).
+12. Clearly identify incomplete functionality.
+13. Never use fake implementations as completed features.
+14. Do not move forward without completing the current step.
+15. Preserve all previously established architecture decisions.
+
+FINAL PROJECT OBJECTIVE
+
+Build NEXUS as a complete, all-in-one Discord utility bot with:
+
+- Koya-inspired dashboard experience.
+- Sapphire-inspired role connections and logging.
+- Dyno-inspired moderation, leveling, and tags.
+- Carl-bot-inspired triggers and automation.
+- Dank Memer-inspired economy and entertainment.
+- Maki-inspired engagement and economy.
+
+Use 40% established utility-bot conventions and 60% original Nexus identity and improvements.
+
+The final product must include a functional Discord bot, complete responsive web dashboard, secure OAuth2 authentication, automatic server detection, reusable global systems, complete API integration, database persistence, and production-ready architecture.
+
+Project Identity: NEXUS — One Bot. Complete Server Management.
+
+Note (mandatory owner delivery rule): If an existing file must be replaced or extended, provide the whole resulting file, including all preserved and added code, rather than only a small snippet. Import/export-only changes are the sole exception.
+
+
+Note 2 (mandatory owner testing policy): Formal testing will take place after completing the whole project, in a separate copied testing project. Do not add test files or test scripts to the main deliverable; report actual verification evidence and do not claim unexecuted tests passed.
+
+==============================================================================
+NEXUS V2 — MANDATORY EXPANSION (CONTINUATION OF THE SAME MASTER PROMPT)
+==============================================================================
+
+PART 12 — NEXUS V2 IMPLEMENTATION CONTRACT (MANDATORY, NOT OPTIONAL IDEAS)
+
+This extension expands every earlier part. All original commands, features, variables, module names, files and nine navigation categories remain in scope. The following rules supersede only explicit contradictions (blue theme instead of purple; the final owner's delivery/testing policy; actual Discord API capabilities; security/privacy constraints). Never downgrade an existing feature to a placeholder. Do not delete content merely because multiple modules overlap: share the service and retain both entry points. Do not generate a separate disconnected dashboard project.
+
+A. Existing-project preservation and execution
+- If a project is supplied, inspect its entire tracked and relevant untracked tree, manifests, imports, exports, hooks, routes, command registration, event handlers, migrations, and environment-variable names before changing anything. Keep an inventory of existing behavior. Preserve working code, all user modules and assets, and existing data. Resolve overlapping files through explicit merge decisions, moving files and fixing imports only where necessary. Do not blindly replace a complete file with a shortened scaffold or duplicate another bot instance.
+- Use one repository and one package-lock strategy, one Discord application identity, one shared domain layer, one PostgreSQL authority, one versioned settings registry, and coordinated bot/API/worker lifecycles. Preserve the initial folder conventions from Part 09; add subdirectories only when a module actually needs them.
+- Work step by step in the existing 18-step roadmap. Each step ends with a file inventory, feature checklist, integration state, required environment/permissions, known blockers, and next step. The implementation agent must not ask approval for routine decisions or stop because the task is large; continue sequentially as resources allow. Checkpoint without forgetting pending tasks.
+- Owner delivery policy: for new or materially edited files, deliver the complete resulting file and its exact path; for import/export-only adjustments a precise small change is acceptable. If an actual workspace is available, edit directly, preserve all code, and deliver the complete working tree. Never truncate a file with "rest unchanged", TODOs, or fake handlers. No secrets in delivered files.
+- Respect the original owner's instruction to keep formal automated test files/scripts out of the main project; execute the comprehensive testing suite after completing development in a separate copied project, not by adding test files to the deliverable. During development use non-mutating static inspections, dependency/build checks and safe isolated smoke checks where possible; label unexecuted checks accurately. Do not claim any live Discord/OAuth/database operation passed without real evidence. Do not require production secrets in chat.
+- Do not report done until every requirement is mapped to implemented files or an explicit external capability limitation. No fake screenshots, mock data presented as live, empty handler bodies, console.log-only actions, "coming soon" for required features, or API routes that always return success. Demo mode is allowed only as a clearly labelled development-only mode, isolated from production.
+
+B. Setting registry: one individual control for every meaningful option
+Use a typed declarative registry shared by bot, backend and dashboard. Each setting has a stable machine key, label, help text, type, default, allowed values/range, nullable flag, dependencies, permissions, Discord capability and intent requirements, storage path, read/write effect, validation and reset semantics. Derive the frontend form and backend schema from the same contract. A setting omitted from an event rule means inherit; false, zero, empty and null are distinct. Arrays are validated, deduplicated, and ordered where priority matters. Never hide multiple independent actions under an ambiguous "advanced mode" boolean.
+
+For every configurable module, expose the following individually when they have a real effect:
+- enabled [switch; safe default OFF for automated side effects], display name [text], description [text], rule priority [integer], rule ordering [drag/reorder], status [read-only].
+- include/exclude channel IDs, category IDs, role IDs and member IDs [searchable multi-select]; applicable scopes only. Exclusion wins unless a documented explicit override is authorized. Empty inclusion means all permitted targets, empty exclusion means none. No bypass of Discord permissions or role hierarchy.
+- Ignore bots, ignore webhooks, ignore system messages [three independent toggles where applicable], cooldown duration [unit picker], cooldown scope [user/channel/guild/rule], active schedule [days/time/timezone], optional start/end, permission capability checks, log destination, severity and retention as applicable.
+- Response editor [message/embeds/components], success response, error response, notification target and fallback, silent/ephemeral option where supported, variable chips and preview.
+- Per-rule create/edit/duplicate/archive/delete, pause/resume, preview/dry-run, reset individual value, reset entire module with confirmation, and change history. Enable only after required references are valid. Inactive dependent values remain stored, clearly marked as inactive, and don't take effect until re-enabled.
+- Every field must load real saved values, show default/inherited/override state, be independently editable and validated, persist on Save, survive reload and restart, affect the next appropriate bot action, and be recoverable from version history. Read-only facts must not masquerade as inputs.
+- Explicitly configure safe finite ranges and Discord limits; enforce on server and again when rendering events. Use integers for durations/counts, UTC storage and readable units, decimal strings or integer minor units for money, snowflakes as strings, normalized IANA timezone, validated locale, safe URLs and strict enumerations. Reject unknown fields and cross-guild IDs. No arbitrary executable JS, shell, SQL, template evaluation, or unbounded regex.
+- Settings must have genuine behavioral consumers. Maintain docs/settings-catalog.md or equivalent with one row per key: feature, control, default, validation, DB schema, endpoint, consuming function/event, permission, verification method. Use dependency visibility and inline help; do not just dump JSON or put all settings on one huge page.
+
+C. Universal collection operations
+For each ticket panel, giveaway, form, auto-response, feed, role menu, schedule, tag, command, automation, shop item, security rule, counter, log rule, etc., create a real persistent collection with stable IDs, names, active state, per-item settings, server-side filtering, search, sort, pagination, timestamps, created-by/updated-by and revision. The list page needs detail/edit route or drawer, confirmation for destructive changes, empty/loading/error states, duplicate as disabled draft, validation, bulk operations only when safe, and audit history. Add action-level permission checks and idempotency. Distinguish configuration records from deployed Discord objects via external IDs and deployment state. Archive before hard-delete where retention applies. Never remove a live Discord object merely because a dashboard draft is discarded.
+
+PART 13 — DISCORD ↔ NEXUS REAL-TIME SYNC, DATA LIFECYCLE AND SAVE WORKFLOW
+
+1. Define sources of truth by domain
+- Discord: real guild existence, current guild name/icon/features, channels/categories/threads, role IDs and hierarchy, permissions, member identities and current memberships where allowed, bot installation, Discord-managed events and message IDs. Store an authorized minimal snapshot in PostgreSQL with last_observed_at, source, status, and tombstone; revalidate before writes. Never infer permissions from a cached string or a guild icon.
+- PostgreSQL: Nexus-specific configuration, policies, workflows, message templates, scheduled jobs, cases, economy ledger, inventories, XP, deployment mappings, audit trail and desired revisions. Discord actions are effects, not a second settings database.
+- Dashboard: only a draft workspace plus authorized cached reads. Do not persist authoritative values in localStorage, fake arrays, JSON files, or frontend constants. User preferences may be local; secrets never.
+- Observe actual Discord state versus desired Nexus state. Show desired revision, applied revision, external message/channel/role IDs, drift, conflicts, last sync and actionable failure reasons. Never mark an API database write as confirmed Discord success.
+
+2. Authentication, guild discovery and permission lifecycle
+- OAuth authorize server side; use identify and guilds scopes for login, additional scopes only for specifically requested features. Use state, safe redirect allowlist, single-use callback, secure session rotation, encrypted refresh token storage if necessary, logout/revocation, short session lifetimes and CSRF protection.
+- Server listing combines OAuth-authorized guild IDs and live bot membership across all shards. Show authorized installed servers first, inviteable servers only if user can install, distinguish installed-but-not-manageable when appropriate without exposing protected data. Fetch only user's eligible guilds. Include name, icon, owner/manage capability, Nexus installed/online, missing permissions, sync age, setup completeness and reconnect button.
+- Invite flow: user chooses guild and approves Discord install; request feature-specific least-privilege bot permissions, application commands as appropriate, never default all users to Administrator. After callback, wait for actual membership signal and refresh; never fake installed status. Handle install timeout/removed bot.
+- On guild create/available, seed defaults idempotently and capture metadata. On guild unavailable, mark temporarily unavailable, do not delete data. On confirmed removal revoke access, cancel external jobs safely, enforce configured retention and deletion policy; allow owner-controlled reinstallation recovery.
+- Re-evaluate actual permission bitsets, guild membership, staff roles, dashboard capability grants, channel overwrites, bot role position and current ability to act on every protected operation. Invalidate permission cache on updates, role membership removal, owner transfer and OAuth scope/session expiry. Use no stale privileges during an outage; sensitive routes fail closed. User can never use dashboard to exceed their real authority. Feature access roles cannot grant dangerous privileges beyond owner-defined boundaries.
+- Sidebar and buttons show scoped permission reasons, but server-side guard is authoritative. Reauthorize WebSocket/SSE subscriptions and immediately revoke affected subscriptions.
+
+3. Initial and ongoing resource sync
+- Bootstrap at bot ready/guild available: fetch guild metadata, channels by type/categories/parents, roles and positions/permissions, available emojis and stickers, member count, boosts, supported member lookup, relevant threads, webhook metadata only when authorized, events and bot capability matrix. Store server-scoped IDs as strings, no webhook tokens in frontend. Fetch pagination safely; only expose data necessary for each UI.
+- Consume guild/channel/role/thread/member/emoji/sticker/scheduled-event changes and relevant message/reaction/interaction/audit events; subscribe only to enabled, approved intents (including privileged Members/Message Content/Presence when required). Use official supported events and APIs; when intents/capabilities are missing display unavailable and alternatives. Do not scrape Discord or use user tokens/self-bots.
+- Upsert snapshots with guild_id, entity ID, seen timestamp, per-source version/epoch where available, update/delete marker. Avoid stale event resurrecting deleted objects. Rename must update displayed names without changing stored IDs. Discord resource deletion flags affected settings as invalid/reference missing, never silently substitutes a role/channel. Let admin repair and resume. Disable dangerous effects while invalid.
+- Reconcile after gateway resume failure, shard reconnect, periodic bounded job, manual refresh and before consequential actions. Coalesce concurrent fetches, apply jitter, use Discord retry_after/rate limit information, bounded pagination, timeouts, and per-guild request budgets. Do not continuously refetch all member lists or presence. Prefer searchable server-side and intent-compliant member lookup. Show approximate counts honestly; no online counter if presence unavailable.
+- Sync panel includes settings revision, applied revision, bot connectivity, Discord snapshot freshness, permission/intents diagnostics, missing/deleted resources, pending jobs, last successful and failed operations, Refresh resources, Retry selected operation, and activity history. Push authorized updates using SSE/WebSocket or polling fallback. Display connected, stale, offline, syncing, pending, applied, partial, conflict, failed and needs reconfiguration distinctly.
+- Selectors for channel/role/user/emoji and event should search actual Discord records, filter compatible types and manageable hierarchy, show icon/name/ID/flags, disallow disabled choices with reasons, support keyboard and loading/error states. Preserve selection even when entity is renamed; do not inject arbitrary IDs.
+
+4. End-to-end draft → validate → save → apply
+- GET module config and revision, capabilities, and required resource catalog. Copy to page-level draft. Show saved baseline and dirty fields, diff preview, sticky Save/Discard bar with changed count and optional keyboard shortcuts. Switching servers, tabs or navigating away prompts to save/discard/stay; never leak draft to another guild.
+- Client validates for quick UX; API validates typed payload, authorization, references, interdependencies, limits and permissions. Use PATCH or PUT with revision/If-Match and idempotency key. On 409 show field-level differences and allow explicit rebase/reload; no silent overwrites. Never falsely show "saved" for a failed request.
+- In one DB transaction atomically update configuration + revision + actor audit diff + durable outbox record. Return persisted revision and operation ID; dashboard shows Saved / Applying. Use a separate worker or controlled bot-owned job queue to invalidate caches and apply any Discord-side effects. Config-only changes acknowledge loaded revision per relevant process/shard. Discord side-effects are performed under the bot, not browser credentials.
+- Outbox delivery is at least once: use deduplication keys, idempotent action implementations, leased jobs with fencing/timeout, exponential backoff with jitter and dead-letter state, respect rate limits/429, classify permanent 403/404 versus transient failures. External create operations can't be assumed exactly once; reconcile existing IDs/markers before retrying. Persist result, attempt number, sanitized errors and applied revision. If a newer revision replaces an older pending operation, rebase or mark superseded; do not apply stale desired values.
+- On partial failure, show which effects succeeded and which failed. Provide retry, repair reference, revert configuration as a new audited revision and carefully scoped compensating action where feasible. Do not promise transactional rollback of all Discord actions; irreversible effects (message deletion, bans) require explicit confirmation and audit trail.
+- Bot-event path: verify guild, event type, enabled module, live effective settings, exclusions, cooldown and permissions, then dispatch feature service. Service revalidates policy and side-effect feasibility, handles rate limit and duplicates, writes domain records and result. Changes originating from slash commands use the exact same config service/revision/outbox, then appear in dashboard. Member-facing actions update ledger/cases/XP/ticket state, push authorized changes. No competing copies of rules.
+- Show true success only after apply acknowledgement; when bot disconnected permit safe draft/config persistence but clearly mark pending, do not execute or imply execution. Sensitive immediate actions are rejected/queued only under explicit policy with expiry and actor revalidation on execution.
+
+5. API and event contracts (versioned)
+Implement /api/v1/me, /session, /guilds, /guilds/:guildId/overview, /capabilities, /resources (channels, roles, emojis, members, events, types), /config/:module, /config/history, /operations/:operationId, /sync/status, /sync/refresh, /commands, /audit, /stream, plus module collection APIs. Use nested /guilds/:guildId/<collection>/:id with CRUD and separately authorized POST actions (publish, send-test, pause, resume, retry, resolve, approve, close, reroll, restore, credit/debit). Define schemas, response envelope, error code, field errors, request ID, pagination cursor, revision, timestamp and operation status. Public leaderboards only via explicit opt-in and privacy filtering. No global unscoped lookup by item ID. Session cookies HttpOnly/Secure/SameSite; same-origin or explicit CORS allowlist, no wildcard credentials. Redact tokens, messages and personal data in errors. Document actual route contracts; do not invent API routes just for visual UI.
+
+PART 14 — ORIGINAL NEXUS BLUE GLASS DASHBOARD DESIGN SYSTEM
+
+Design an original, high-density yet approachable Nexus control center with the completeness and convenient server-management experience of leading bots such as Koya. Use their general product conventions only: natural hierarchy, live guild data, powerful configuration pages and rapid editing. Do not recreate their exact layout, illustrations, logos, icons, custom typography, page compositions, wording, colors, proprietary UI assets or code. Nexus has its own composition: server context header, compact grouped navigation, configurable split-pane workspace and specific Nexus components. No external bot branding shown to users.
+
+Design tokens (starting palette; maintain sufficient contrast):
+- Background deepest #07101F; app canvas #0A1428; sidebar #0C172A; raised surface #101F36; editable surface #132741.
+- Primary electric blue #378BFF; hover #60A5FA; pressed #2563EB; selected tint #16375C; focus ring #82C0FF. Use blue for links and primary controls; do not keep purple as primary theme.
+- Text primary #F0F6FF; secondary #B6C9E3; muted #8FA8C6. Dividers rgba(139,176,226,0.18). Status distinct: emerald success, amber warning/pending, coral red error/destructive, muted slate disabled. Do not convey state with color alone.
+- Glass: translucent navy surfaces over restrained radial blue glow at dashboard shell edges, backdrop blur 10–16px only on header/drawers/selected cards; solid opaque surfaces for long forms and dense tables. Fallback when backdrop filters disabled. Soft borders, controlled shadows and subtle gradients; no overly shiny neon or unreadable low contrast. Do not animate continuously.
+- Typography: system or licensed sans family, 14–16px readable body, clear heading hierarchy, tabular numeric data. Spacing scale 4/8/12/16/24/32, radius 10–14px, compact/comfortable density toggle. Original Nexus wordmark and optional original geometric N logo; no Koya/Dyno/etc assets.
+- Use accessible focus, semantic labels, keyboard navigation, Escape to dismiss, reduced motion, tooltips with keyboard/mobile support, 44px minimum touch targets where practical, 200% zoom usability, no horizontal page overflow. Keep glass decoration behind text, not inside controls.
+
+Shell and pages:
+- Public landing: Nexus identity, real feature overview, install/invite and Discord login CTAs, commands directory, docs/status/privacy links; optional demo clearly labelled. No made-up server/member counts.
+- Login/callback states; guild directory with searchable installed/inviteable cards, actual icons, install/permission status, quick manage action; no fake guilds.
+- Server workspace: compact top header with guild icon/name, switcher, breadcrumb, last-synced live badge, health/action center, profile menu, support link. Sidebar grouped into existing nine sections with independently collapsible groups, searchable navigation, pinned favorites and recent pages. Retain every original submenu and add new subpages under relevant categories. Group names never erase feature access.
+- Main overview: setup checklist (required permissions, intents, default log channel, verification, welcome, bot online), enabled feature counts, live metrics and recent events with timestamps, shortcuts to module settings, actionable health warnings, sync diagnostics. Counts come from actual API; on empty data show empty state, not invented charts.
+- Each feature workspace uses page title/status, concise explanation, left/central form cards and optional right preview/diagnostics column; list/details for collections. Tabs: Overview, Settings, Rules/Items, Activity/History and Troubleshooting when relevant, not decorative tabs. Use sticky save/discard bar that sits above mobile nav and is specific to current guild. Collapsing a section does not lose edits.
+- Forms: labeled switches, numeric + units, percentage sliders with exact input, radio groups, select menus, role/channel chips with avatars/type, searchable multiselect, schedule picker with timezone, color picker with HEX, condition builder, code/JSON textarea only for safe data. Visible reset to default, helper text and validation. Destructive actions separated visually; confirmation shows affected server and count. Filter and bulk action tables with pagination and row details.
+- Preview: editable Discord message approximation using actual Nexus profile, guild/sample context, dark/light preview choice, content fields and actual rendered payload view. Distinguish sample variables from actual imported guild context. "Send test" requires explicit permitted test destination, sanitized mentions and confirmation; no public accidental pings. Screen-reader accessible.
+- Responsive: desktop persistent sidebar, tablet collapsible rail, phone full-width controls, drawer navigation and safe sticky save bar. Avoid hover-only functionality. Tables can scroll internally or turn into cards. Support loading skeletons, recoverable inline errors, reconnect and retries.
+- Global search uses permission-scoped navigation/items, not unrestricted member/data search. Optional command palette with shortcuts opens routes and permitted non-destructive actions; destructive actions still confirm. Toasts supplement visible field status, not replace it.
+- App must be recognizably Nexus, with original page arrangement and visual assets. Primary design reference is feature completeness and interaction quality, not pixel-for-pixel reproduction.
+
+PART 15 — COMPLETE INDIVIDUAL FEATURE SETTINGS CATALOG
+
+Each bullet below lists separate controls (not a single text box). Use the universal field contract from Part 12 for every applicable module and its child rules. Use safe defaults described here and explicit additional defaults in the registry. All controls must be wired individually to DB, API and runtime behavior. Existing Part 04/06 capabilities remain mandatory.
+
+01. GENERAL
+
+1. Main / Server Setup
+- Read-only server name, icon, ID, owner ID where authorized, creation timestamp, member estimate/exactness, channel count, role count, boost level/count, Nexus join time, bot shard/latency, actual bot permissions and feature availability.
+- Settings: onboarding preset picker (community, support, gaming, creator, minimal); apply selected preset modules only after diff/confirmation; default announcement channel; default log channel; default moderation log channel; default language; default timezone; support channel; optional custom invite URL validated as such; quick setup dismissal; feature favorite pins; overview widget visibility/order. Presets must not erase existing configs.
+
+2. Global Settings
+- Prefix enabled toggle, prefix text (optional legacy message-content intent), prefix case sensitivity, mention-prefix enabled, slash commands enabled (protect essential help/recovery commands), locale fallback, timezone, date format, time format, number formatting, default response visibility, default allowed mentions, default embed color, default command cooldown, per-user concurrent command limit.
+- Default allowed/denied roles, channels, category overrides, bot/webhook response policy, ignored categories; precedence documented. Dashboard role grants by capability (view, edit, publish, moderation, economy, operations, audit, security, billing/integration if actually present), default deny and owner-only capability delegation. Explicit per-user grants with expiry, revocation, access history.
+- Privacy: retention window per data class, analytics opt-in, public leaderboard opt-in, log message content opt-in with clear warning, DM storage off, member-facing privacy notice, data export/request/delete, departure retention, audit redaction, diagnostics opt-in. Respect Discord terms and legal obligations; anonymize aggregate data where possible.
+
+3. Custom Profile
+- Bot nickname per guild if supported; apply/reset nickname; actual profile image/current avatar display; guild-specific identity fields only when the API and permissions genuinely support them. Application-wide display name/avatar/banner/bio/status/activity are operator-only controls, not ordinary guild settings, explicitly show scope. Configure status text, activity type, presence mode and rotation interval only where supported. Upload preview, permitted image types/size, reset, confirmation, error recovery. No deceptive impersonation or replication of other bots.
+
+4. Role Connections / Integration Center
+- Configure linked-role metadata keys, type, description, condition comparator, threshold/value, role requirement and display label; validate metadata against supported application role connection capabilities. Separate OAuth consent flow for user connection; reconnect/disconnect; show granted scopes and status; last verification; restricted editing to owners/operator as appropriate. Never fake a role granted by Discord condition checks.
+- New integrations page: install status, granted scopes, connection last success, per-provider credentials stored encrypted server-side, webhook subscriptions, authorized endpoint URL, reconnect/revoke, retry and event history. No arbitrary forward-all messages or hidden data collection.
+
+02. MESSAGING
+
+1. Welcome / Join, Welcome DM, Welcome Image, Leave, Ban and Boost (six independent configurations)
+- Each: enabled, channel (or DM only, with failure fallback opt-in), content mode (plain/embed/both), template, reply/mention policy, delete-after seconds (channel messages only), log channel, allowed/excluded roles and account/bot filters where meaningful, per-event cooldown, silent mode, fallback content, test preview.
+- Join: wait delay, require membership screening complete, assign onboarding role after verification, send once per join vs returner-specific template, first join message, returning member message, milestone member count rules, optional ping-welcome.
+- DM: DM template, opt-in fallback channel without disclosing private content, max retry, skip bots, no repeat within selected interval.
+- Image: background asset, crop/fit, width/height within rendering limits, avatar shape/position/size/border, text content, font size/color/weight/alignment/position, overlay/shadow, opacity, preview variants, attachment filename and alt description; enforce MIME/pixel/file limits and licensed assets. No arbitrary remote fetch.
+- Leave: separate channel, voluntary/unknown departure template, kick/ban correlation when reliably attributable, delay for audit attribution, avoid claiming a reason if unknown.
+- Ban: notify on ban vs unban separately, reason inclusion, responsible moderator only if reliable, restricted destination.
+- Boost: boost start/end, repeat/additional boosts toggle, boost tiers and milestone templates, assigned reward roles where authorized.
+
+2. Message Builder, Templates and Scheduled Messages
+- Persist draft/title/folder/tags/owner/access, channel type/target IDs, optional thread or forum target, publish mode (send now/schedule/edit Nexus-owned message), schedule start/timezone, recurrence, end date, missed-run policy, send preview, mention allowlist, components, attachments, reply reference, pin toggle, auto-delete timer and failure notification. Save draft separately from publishing; never post on configuration save.
+- Templates: plain/embed/components type, title, notes, category/tags, version history, preview, duplicate, import/export validated JSON, favorite, shared permission roles, default template mapping per feature, archive, usage count and dependency warnings. Edits to reusable templates follow explicit live-reference versus snapshot binding.
+- New announcement scheduler and message library: list scheduled/published, next run, original message ID, pause/resume/cancel, edit deployed bot messages, retry, send history; preview target list, bounded batch sends and authorized explicit confirmation.
+
+3. Actions / Automation Workflow Builder
+- Build trigger → condition groups → actions with stable node IDs, all/any logic, ordering, stop-processing, delay, bounded retries, max executions per event, per-rule and per-guild quotas, run schedule, priority and rule enable. Triggers: member join/leave/verification, message keyword, reaction, button/select, role add/remove, voice join/leave, level milestone, ticket state, calendar event, configured webhook with signature, scheduled time.
+- Conditions: channel/category, actor/member roles, account age, join age, event type, message contains/exact/prefix/suffix, safe pattern, attachment type/count, time window, previous action result, threshold. Actions: send message/DM (respect permissions), add/remove allowed role, create thread, log, start existing workflow, set slowmode, queue approved moderation action, update designated counter; delay non-blocking. No arbitrary code, unrestricted commands, bulk spam, hidden backdoors or role escalation. Detect cycles, bound recursion, avoid bot feedback loops. Provide dry-run with example event, matched conditions and intended effects, execution history per node and retry failed node safely.
+
+4. Auto Responders
+- Trigger text, match type (exact/contains/starts/ends/safe regex), case sensitivity, word boundary, match count, priority, cooldown amount/scope, channel/role include/exclude, bots/webhook ignore, response selection (single/random weighted/ordered), reply vs send, optional mention, allowed mentions, reaction emoji list, delete trigger toggle (permission), delete response timer, stop after match, time window, edit-event behavior, max replies per event. Keyword and argument variables validated. Regex length/time budget with safe engine.
+
+5. Auto Threads / Forum
+- Per text/forum channel rule, trigger (every message/keyword/attachment/role), minimum content length, thread-name template and fallback, public/private where supported, archive duration, slowmode, auto join author, invite allowed roles where supported, initial thread message, tag selections, forum defaults where supported, bot/webhook exclusion, cooldown, ignore existing thread, max active threads, optional archive on inactivity; show source message/thread ID and errors. Do not create duplicate threads.
+
+6. Sticky Messages
+- Target channel, message template, repost after N normal messages, minimum time between posts, quiet period, delete previous Nexus sticky, pin optionally, manual refresh, no bot-trigger loops, retry interval, suppression during lockdown, maximum hourly reposts, per-channel singleton or explicit ordering; store current sticky message ID, recover on deletion; stop/clear action requires explicit choice.
+
+7. Ticketing / Support Desk
+- Panels: panel name, publish channel, title/text/embed, button label/style/emoji, dropdown categories, message ID and revision, update existing panel, close to new tickets. Per category: name, description, icon, category/channel/thread type, support roles, manager roles, allowed/blocked roles, member open limit, server open limit, naming template, ticket number/padding, ticket creation cooldown, intake questions, welcome/close messages, initial permissions, opening hours and timezone, after-hours message, urgency and priority.
+- Ticket controls: claim/unclaim permission, assigned agent, guest add/remove, rename, move category, transfer, priority change, lock, reopen, close reason required, close confirmation, auto-close inactivity threshold, warning before close, feedback/rating prompt, transcript format (HTML/text), transcript destination/access, PII redaction, retention, attachment-link expiry notice, delete delay, reopen time limit, reopen restores authorized access. Optional escalation timer and notification, SLA response threshold, status tags, user-visible status, dashboard queue filters, cases/activity.
+- Form submit and panel button must use persistent component custom IDs with signed or opaque IDs, no memory-only callbacks. Defer interactions and recover after restart; one ticket per policy enforced transactionally; channel creation job state and compensation if creation fails. Avoid exposing private transcripts to other members.
+
+8. Giveaways
+- Name, prize text/image, sponsor, destination channel, content/template, duration/end time, timezone, winner count, entry button/emoji, allowed/required/excluded roles/channels, minimum account age/join age/level/XP, requirement checks at entry and end, optional bonus entry weights with capped transparent rules, host eligibility/blacklist, allow leave/re-enter, announce winners destination, DM opt-in, reminder schedule, redraw policy, claim timeout, max entrants, pause/end/cancel/reroll/claim state. Use secure random selection and auditable draw, no payment or real-value wagering requirements; persist entries, seed/result evidence appropriate for audit, avoid duplicate rewards. Restart-safe scheduler and tie handling; update deployed message rather than duplicating.
+
+9. Forms / Applications
+- Form title, description, intake type (Discord modal/paged form or secure dashboard), enabled, panel channel, button/label, authorized respondents/roles, eligibility, cooldown, one submission or allow retries, max submissions, open/close dates, form version, submit/review channel, reviewers, private response visibility, accepted/declined role actions and messages, review reason, retention, optional anonymity when compatible with access and role actions. Per question: stable ID, label, help, type (short/long text, choice, number, checkbox where supported), required, min/max length, choices/order, validation, conditional visibility; fit Discord modal limitations by splitting supported interactions or using dashboard. Submission states pending/approved/declined/withdrawn, review permissions and audit. Never collect credentials, sensitive secrets or unnecessary personal data.
+
+10. Server Calendar / Events
+- Title, description, image, event location/type, voice/stage channel where valid, event timezone, start/end, recurrence, max attendees, RSVP policy, attendance tracking opt-in, organizer role, reminder offsets, announcement and reminder channel/template, allowed mentions, cancellation notice, reschedule policy, missed-run policy, event sync mode (Nexus schedule vs actual Discord event), Discord event ID, explicit publish/update/cancel. Handle daylight saving, recurring series vs instance, overlapping schedules, deleted target and API restrictions.
+
+11. Tags, Polls and Suggestions (new subpages)
+- Tags: title/name/aliases, category, content/template, permissions, cooldown, context restrictions, argument placeholders, optional public/private use, owner/editors, version history, usage count, autocomplete, archived state, case-sensitive match; no arbitrary code.
+- Poll builder: question, options and emoji, single/multiple voting, anonymous vs visible as supported, duration, allow change vote, role eligibility when using Nexus voting, max selections, live results toggle, result channel, close message, scheduled start, native Discord poll vs Nexus component fallback, persistent votes, prevent duplicate votes, opt-in visibility and accessible results.
+- Suggestions: submission channel/panel, minimum/maximum length, anonymous display (staff access disclosed), eligibility roles, cooldown, approve/decline/consider/implemented statuses, staff roles, up/downvote rules, thread toggle, review reason, response template, log channel, user notification and duplicate moderation.
+
+03. COMMANDS
+
+1. Custom Commands
+- Command name/aliases, trigger type (custom slash, optional prefix, exact trigger), namespace collision checks, description/help, argument definitions with type/required/default/choices/range and autocomplete where supported, response template, reply vs send, ephemeral mode, channel/role/user include/exclude, minimum permissions, per-user/guild cooldown, max concurrent executions, allowed mentions, reaction and permitted predefined actions, execution priority, delete invoking message only when possible, usage statistics, disabled reason, register scope and deployment state.
+- Prevent impersonation of administrative built-ins, uncontrolled event loops, dangerous arbitrary actions, command injection and command registration spam. Custom slash commands respect actual application command limits and Discord name constraints. Prefer a safe /custom run command and autocomplete when dynamic per-guild registrations exceed supported limits. Retain aliases explicitly, don't silently drop original commands.
+
+2. Built-in Slash Command Manager
+- Search all commands including all original Part 06 commands and new commands. Per command/subcommand: enabled, user description where registration supports change, permitted/denied roles/users/channels/categories, default required Discord permissions (immutable lower bound for dangerous operations), user/guild/channel cooldowns, cooldown bypass roles limited to trusted capability, response visibility, allowed target types, reason required, max amount/count limits when meaningful, custom success/error template, audit logging, usage metrics and reset.
+- Show registration state, manifest diff, version, scope (global/test guild), actual API errors, last deployed and re-register changed definitions only; avoid deleting other valid commands. Use autocomplete, option types and interaction response deadlines. Essential login/help/recovery paths protected. Provide docs from same command registry.
+
+04. SERVER ENGAGEMENT
+
+1. Levels / XP
+- XP enabled, message XP min/max, voice XP min/max per interval, interval and minimum active time, daily XP cap, per-message cooldown, anti-spam duplicate threshold, minimum length, ignore commands/bots/webhooks, text/voice role/channel exclusions, AFK/muted/deafened alone voice exclusions individually (where observable), eligible member count, voice XP cap, role/channel multipliers, weekend/event bonus schedule, XP curve (linear/custom monotonic table), maximum level, prestige enabled, reset policy, user privacy/leaderboard visibility.
+- Level-up message mode/channel/DM/disabled, custom template, role rewards with minimum level, stacking or highest-only, remove reward on level decrease, milestone bonus, reward notification, role hierarchy validation, rank card settings (background, name/avatar, font, color, progress, theme preview) and optional per-user customization permission.
+- Admin XP adjustment reason, nonnegative bounds, preview for bulk adjustments, audit log, restore only supported snapshot, no manual direct DB edits.
+
+2. Leaderboards / Stats
+- Leaderboard ranking type (XP, voice, message activity, economy where enabled), period (all-time/week/month/custom), tie-break rule, page size, exclude opted-out/bot/departed users, anonymize users, public route toggle, role filter, optional reset schedule with archive, refresh interval and cache policy, rank role rewards separately. Display rank, XP level, progress, delta and data freshness.
+- Stats: separately enable message counts, voice totals, joins/leaves, command counts, moderation aggregate, boosts, engagement trends; retention, bucket interval, report timezone, channel/role exclusions, export aggregate permission, daily/weekly report schedule/channel, comparison period, privacy filters. No message content logging just for analytics; no unsupported online count.
+
+3. Temporary Voice
+- Per hub join-to-create channel, destination category, name template, user limit, bitrate within guild permissions/boost tier, region where supported, idle cleanup grace, empty cleanup delay, per-user channel limit, max active rooms, rate limit, owner transfer on leave, owner reclaim, friends/deny list, private/public, lock/unlock, hide/show, permit/reject, kick member from owned room subject to role checks, voice status where supported; control panel channel/message, permission inheritance, room expiry and cleanup retry, custom text channel option. Track mappings, ownership and permissions, restart recovery; delete only Nexus-owned generated rooms, never ordinary channels.
+
+4. Statistics Channels
+- For each counter: metric (members, humans, bots, boosts, roles, channels, available online, tickets, XP etc.), target voice/text channel type supported for naming, name template, update interval with rate-limit floor, rounding, number format, prefix/suffix, include/exclude roles for eligible metrics, fallback unavailable label, last updated, create new or bind existing (explicit approval), pause and rename retry; never rename repeatedly if value unchanged.
+
+5. Starboard
+- Source channels/categories, destination channel, reaction emoji, count threshold, count unique reactors, allow self-star, count bots, remove post below threshold, update existing post, NSFW channel policy, include attachment/author/time/link, exclude webhooks, max source age, highlight template/color, optional tiers and emoji weighting, cooldown, audit; do not quote private/NSFW content to a wider audience than source. Track source/destination IDs, deduplicate reaction changes and reconcile after restart.
+
+6. Birthdays
+- Per-user opt-in month/day, year optional and off by default, timezone preference, announcement channel/time/template, role and duration, leap-day policy, mention opt-in, privacy (hide day, show month/day, private), self-edit limit, staff management permission, removal and retention; never require real age/year.
+
+7. Voice Text Linking
+- Target voice hubs, matching text channel/template, create/link mode, category, access sync mode, owner/moderator roles, grant/revoke delay, cleanup policy, require private visibility, max rooms, audit channel, mapping repair, handle moved users/permission changes. Maintain and restore original overwrites only for Nexus-managed effects.
+
+8. New engagement modules
+- Reputation: enabled, give rep cooldown, daily cap, target eligibility, no self-award, reason optional, moderation report, role rewards, reversal audit, season leaderboard and privacy.
+- Activity milestones: metric (messages/voice/levels/member count), threshold, repeat/once, award role or virtual coins, template, channel, cooldown, eligibility and deduplication.
+- Community reminders: user opt-in reminders, channel, message, schedule, timezone, recurring limit, snooze/cancel, permission/mention limits, retention.
+- Achievements: name, description/icon, criteria, progress threshold, hidden until earned, reward, cooldown, display rank profile toggle, retroactive evaluation opt-in, revoke and audit.
+
+05. ROLES
+
+1. Auto Roles
+- Separate human and bot role sets, initial roles, filtered roles by account age, join age, verification, membership screening, invite attribution only when reliable, join source, and configured role conditions. Per rule: priority, role to grant/remove, delay, require verified, skip if existing, grant once/rejoin, allow reversal, conflict behavior, max actions per member, notification, log, expiry, manual reconciliation preview. Preserve unrelated roles; never assign protected/high-permission roles without explicit owner-authorized policy and hierarchy checks.
+
+2. Reaction Roles / Button Roles / Select Menus
+- Panel title/template, publish channel, original message ID, display mode (reaction/button/select), max selections, min selections, single/multiple/toggle/add-only/remove-only/unique-group behavior, required/forbidden roles, allowed members, eligibility age, verification required, panel cooldown, restore/reapply policy, disable on role deletion and active status.
+- Per option: label, description, emoji, style, role mapping (one or explicit role bundle), add vs remove behavior, prerequisite roles, mutually exclusive role group, grant duration, capacity, confirmation/feedback template, sort order. Preview and publish/update/delete Nexus-owned panel, synchronize actual member roles. Reaction events use correct partial fetch/capabilities, persistent custom IDs for buttons/select, remove roles only as defined by panel, no privileged roles accidentally exposed.
+- Role menu health report lists stale roles, hierarchy failure, missing message, missing channel and orphaned mapping. Repair or republish explicitly; do not create duplicates.
+
+3. Temporary / Persistent Roles
+- Temporary: role ID, duration units, extension policy (replace/add/max), max duration, eligible users/roles, start trigger, end notification, log channel, cancel behavior, expiry job retry, restore on restart, active assignments table. If role also assigned independently, avoid unintended removal by ownership/provenance policy.
+- Persistent: selected role allowlist, skip privileged managed roles, save role set at leave, restore after rejoin/verified delay, retention duration, maximum stored roles, opt-out/exclusion, restoration audit and failure retry. If role deleted or permission changed, skip and notify, never recreate by name automatically.
+
+4. Tag Role / Factions
+- Tag roles: configure supported server identity/tag detection source, exact tag, matching rule, mapped role, verification interval, remove when no longer eligible, grace period, log and fallback manual verification if Discord API does not expose reliable tag metadata. No user account scraping.
+- Factions: names, descriptions, emoji/colors, role IDs, leader roles, signup panel, channel/category access, capacity, join/leave permissions, cooldown, one/multiple membership, balancing mode, points and leaderboard, assignment approval, invite/leave confirmation, role removal/transfer, member list privacy, archive season, audit.
+- Additional role tools: role-request workflow (requested role, reason, approvers, prerequisite, expiry, approve/deny notification, review log), owner-authorized bulk assign/remove (preview counts and targets, cap batch size, protected roles, rate limits, confirmation, per-result status, cancel pending; no mass-grant dangerous permissions), role hierarchy inspector and missing-permission advisor. Discord-managed or @everyone roles never editable through unsupported actions.
+
+06. MODERATION AND SECURITY
+
+General safety rule: security features are for protecting the server, not attacking other servers or overriding Discord authority. Prefer monitor/dry-run and alert as defaults; high-impact enforcement is explicitly enabled by an authorized owner after verifying permissions and recovery options. Do not implement owner bypasses, undocumented endpoints, mass destruction, stealth overrides, or claims of guaranteed prevention. Prevent self-punishment, owner punishment, collateral member actions and bot-vs-bot feedback loops.
+
+1. Auto Nicks
+- Enabled, allowed pattern, blocked terms, safe regex, normalization, whitespace trim, unicode controls, min/max length, forced nickname template, fallback nickname, exempt roles/users, trigger on join/nickname updates, cooldown and max attempts, warn/notify, action (log/rename as supported), log channel. Only nickname can be changed when permitted; never modify user's Discord username. Validate effect on international names; avoid rename loops.
+
+2. Anti-Nuke / Security Rules
+- Independently configure each event family: channel create/update/delete; category/thread changes where relevant; role create/delete/update; permission escalation; member bans/unbans/kicks; prune if observable; webhooks create/update/delete; bot add; guild name/icon/settings/vanity changes where supported; emoji/sticker changes; integration changes and unusual invite activity when observable. Per event: enabled, monitor/alert/enforce mode, threshold count, rolling window, per-actor and guild-wide thresholds, severity/heat points, trusted actor/user/role IDs, protected target channel/role IDs, permission-bit filters, audit-log correlation time, confidence threshold, action, alert channel, alert template, cooldown, evidence retention, enforcement cap.
+- Correlate events with supported audit log entries, target ID, action type and timestamp; delayed/missing/ambiguous attribution must produce unknown actor and alert, not automatic punishment. Never punish based on a guess. Rate-limit audit fetch and aggregate burst counts. Avoid handling Nexus's own authorized repair jobs as attacks; annotate correlation IDs.
+- Dangerous permissions monitor: separately select Administrator, Manage Guild, Manage Roles, Manage Channels, Manage Webhooks, Ban/Kick Members, Manage Messages, Mention Everyone and other supported bits; alert on granting, revoking or overwrite changes; identify newly elevated roles, exclude managed roles; show exact before/after diff. Do not assume changing Discord role permissions is reversible in all cases.
+- Quarantine: quarantine role ID or setup plan, target restrictions, roles that may be stripped (explicit allowlist), protected roles, role snapshot before action, permission overwrite plan, log and notice templates, auto-release duration or staff review, manual release reason, restore only successfully captured assignable roles, retry missing role, release action audit. Preserve owner permissions and original role mappings; no blanket removal of all roles. Show actual containment effectiveness and partial failures. Require bot hierarchy and capability preflight.
+- Security overview: threat timeline, actor attribution confidence, active enforcement, current event rates, protections enabled, missing perms, incident state, incident detail (evidence, actions, outcomes) and staff acknowledgment. Configure incident merge window, escalation recipients, maximum notifications per interval, periodic security summary, alert routing per severity and incident retention. Incident resolution with notes, not automatic deletion.
+
+3. Smart Backups & Restore
+- Snapshot scope toggles: guild settings, role metadata/permissions/positions, channel metadata/hierarchy/permission overwrites, emojis, stickers, configured Nexus modules, bans only where authorized/supported. Do not invent complete Discord message history/user DM backup; explicitly show unsupported objects, nonportable IDs, managed roles, integrations and ownership constraints. Do not promise restoration of IDs, deleted messages or users.
+- Snapshot name/description, manual/scheduled trigger, interval/day/timezone, incremental vs full metadata policy, max snapshots, retention days, storage quota, encryption, checksum, schema version, owner/export roles, sensitive-field redaction, alert channel, last snapshot status, minimum interval, pause/resume; asset backup only for authorized permitted data and safe size.
+- Restore: choose snapshot and target same guild by default, preview object-by-object diff, select scope and operation, conflict strategy (skip/map/create authorized missing object), dry run, role/channel ID mapping, permission/hierarchy validation, ordered plan (roles → parent categories → channels → overwrites → references), explicit high-risk action confirmation, operation progress, pause/cancel remaining operations, per-object results, compensation where possible. No blanket wipe or destructive replace-by-default. Re-check permissions before each action. Snapshot current state before authorized restore. Resume/retry idempotently; rebind resulting IDs in config through audited revision. Encrypted export/import validates schema, size and origin; never store bot secrets or webhook tokens.
+
+4. Anti-Raid / Join Gate / Lockdown / Panic
+- Join velocity: detection enabled, joins per rolling window, minimum unique accounts, age distribution, suspicious ratio, sensitivity/score threshold, baseline window, alert cooldown, safe enforcement count cap, quiet recovery period.
+- Distinct signals: account age minimum hours/days, default avatar, display/username invite-like patterns, blacklist words, wildcard/safe regex, rapid join/leave, new bot addition, repeated suspicious identifiers, failed verification count, known malicious links when actually observed; each signal independent toggle, weight, threshold and action. Signals are imperfect, not proof. Avoid discriminatory filtering or punishment based solely on default avatar. Audit attribution confidence when identifying installer bot.
+- Join gate mode (off/monitor/verify/quarantine/authorized enforcement), applicable humans/bots, approved bot allowlist, trusted roles/users, join message, action delay, grace period, verification redirect, fallback channel, log. Configure kick/ban/timeout/quarantine only where applicable and hierarchy-valid.
+- Lockdown profiles: channel lock, category lock, server-wide approved channel set, join restriction through verification/quarantine (not a falsely claimed disable-joins API), invite management using supported powers, role lock through authorized overwrite restrictions, ping lockdown via explicit mention-permission restrictions. Per profile: target scope, allowed staff roles, protected channels, action type, duration, restore previous overwrites, confirmation, alert template, reason, manual release and timeout release. Capture previous state, track specific owned changes and do not overwrite unrelated concurrent admin changes on restore; show conflicts.
+- Panic mode: manual staff activation with scope, duration, selected lockdown profiles, reason and confirmation; heat panic automatic trigger threshold, rolling time, minimum distinct incidents, hysteresis/recovery threshold, cooldown, manual override and maximum duration. Show active protections, actor, timestamps, restoration preview, missing permission and recovery actions. No instant destructive response, no hidden global override or owner lockout.
+
+5. Verification
+- Enabled, flow (all new/suspicious/role-gated/manual), verification channel/panel, button text/style/emoji, instructions, unverified role, verified role, protected roles, prerequisites, supported verification mode (Discord interaction, simple challenge, secure web verification, instant on approved condition), challenge TTL, maximum attempts, retry cooldown, accessibility alternative, expiry action, member DM toggle, failure/success template, log channel, manual approve/reject, reverify schedule, allowlist, member screening prerequisite, assign/remove role choices, role validation, panel update.
+- Web verification uses short-lived single-use signed state tied to guild/user/session; OAuth user consent and server membership check, anti-CSRF, no passwords, QR login tokens, Discord account secrets, unnecessary device fingerprints or claims of identifying alternate accounts. CAPTCHA provider only if configured and privacy compliant, accessible fallback, fail closed gracefully. No fake verification or bypassing Discord membership screening. Record state and attempts; release member only after verified action completed, recover pending role operations.
+
+6. Heat Automod and Content Filters
+- General heat: enable, initial score, maximum, decay per interval, threshold list and ordered escalation, per-rule points, per-user/channel/guild scope, reset policy, action cooldown, deduplication key, maximum penalties per interval, repeat offense handling, manual clear/adjust with reason, preview score calculation. Severity and enforcement independent per rule. Mode monitor/warn/delete/timeout/kick/ban/quarantine where allowed. Each action has reason template, message template, duration, log, appeal reference, public/DM/none response, delay, exceptions, cooldown and retention. Never double-punish same event without explicit policy.
+- Character count minimum/maximum; newline count; repeated characters; uppercase ratio with minimum length; wall-of-text threshold; whitespace ratio; duplicate text (normalized similarity, window, count); cross-channel repeat (scope/window); rapid messages (count/window); inactivity-reset factor and repeated offense multiplier; message edit spam (count/window). Each can be turned on/off independently, set points and limit.
+- Mention spam: user mention count, role mention count, @everyone/@here presence, unique mentions, repeated mentions across messages, mention protected roles, window, exceptions. Emoji spam: Unicode count, custom count, consecutive ratio, sticker count. Zalgo/combining-character limit; unicode normalization and confusable handling with conservative false-positive defaults.
+- Attachment rules: count, max size, allowed/denied extension and MIME, external media links, image/video/audio/file categories, embed/sticker count, suspicious filename checks; never execute attachments or download untrusted files without appropriate safeguards.
+- Vocabulary rules: exact words/phrases, safe regex, case sensitivity, word boundary, normalize Unicode, allowlist, channel locale, exception context, match preview, warning/delete action. No secret public exposure of blacklists; limit regex complexity/time.
+- Link rules: all links toggle, allowed/blocked exact domains and subdomains with canonical parsing, Discord invite allowlist (own guild/approved guilds; resolve through supported endpoint), NSFW self-classified known domains, phishing/scam provider if configured, malformed host/punycode, URL shortener list and safe inspection option, redirect max depth, timeouts, maximum body, DNS/IP revalidation and private network denial. Never blindly fetch random URLs, execute remote content or claim perfect scam detection. If reputation provider fails, label unavailable or choose configured fail-open/monitor policy rather than ban innocent users.
+- Optional native Discord Auto Moderation integration: list existing native rules separately from Nexus rules, import as draft or edit only explicitly selected manageable rules, map triggers/actions with capability detection, visualize unsupported conditions, avoid duplicate enforcement. Native rule config and Nexus rule config remain clear separate ownership.
+- Moderation filter simulation: synthetic sample with matched rule, heat before/after, exemptions and intended action (no real sanction). Rule hit count, false-positive feedback, shadow mode, safe deploy and rollback configuration.
+
+7. Permits, Rescue Key, Reports & Appeals
+- Permit groups: name, capability list (separate for each module/action), authorized users/roles, channel scope, target limits, start/end, expiry, allowed actions, deny overrides, approval required for high risk, created by, revocation and audit. Trusted role/user exemption is specific to stated protection and never global immunity. Keep immutable owner/hierarchy checks.
+- Rescue key: owner-authorized emergency recovery mechanism for Nexus locks only; short-lived one-time cryptographically random key, hash stored server-side, expiry, revoke, rotate, actor authentication, audit, use limit, explicit allowed recovery actions. Never expose key in logs, bypass Discord permissions, or add permanent hidden backdoor. Recovery still validates owner/admin authorization and bot ability; provide normal recovery instructions when bot cannot act.
+- Member reports: reporting panel/channel, allowed roles, target user/message link, reason categories, evidence text/attachment references, anonymous-to-target toggle, cooldown and cap, duplicate detection, staff notification, triage status, assign reviewer, resolution notes, notify reporter, private retention and delete/export permissions.
+- Appeals: appeal enabled, eligible case types/statuses, minimum wait, appeal deadline, one active case appeal, question fields, review roles, separate reviewer from original sanction when possible, status transitions, internal notes vs public response, approve/deny/reopen, effect preview (unban/remove timeout only supported), notification, retention and audit. Never expose staff-only notes to respondent.
+
+8. Honeypot
+- Specific trap channel ID, exact allowed messages/no messages policy, warnings in description, bot/webhook/trusted exemption, action, cooldown, event count threshold, evidence/log channel, appeal hint, safety dry-run, pause/recovery, owner confirmation and protected roles. Do not trigger outside explicitly configured channels or from Nexus's setup messages.
+
+9. Moderation Commands & Dashboard Actions
+- For each ban/unban/kick/timeout/unmute/softban/autoban: enable, permissions, reason requirement, allowed default reasons, duration min/max/default where action supports, delete-message window within supported ban limits, DM notification toggle/template, action channel restrictions, target restrictions, protected roles, confirmation threshold, case logging, audit destination, failure handling and correlation.
+- Autoban rules use explicit owner-approved conditions and monitoring; no indiscriminate mass banning. Softban is multiple steps with partial state tracked. Timeout only actual Discord-supported duration/targets; no fake unlimited timeout. Moderation via dashboard uses target ID and same service as slash commands, with confirmation and result status.
+- Purge: amount bounds, filter user/bots/webhooks/keyword/attachments/before/after, channel selector, preview candidate count (not guarantee), skip pinned toggle, exclude message IDs, maximum age based on actual bulk-delete API, single-delete fallback only separately authorized with strict rate limits, max batch, reason, result count and audit. Never delete unrelated channels or history blindly.
+- Lock/unlock/slowmode: target channel, delay, staff bypass using actual Discord privileges, previous-state snapshot, duration and restore on expiry, conflict detection, reason, notice template. Do not grant permissions automatically to everyone when unlocking.
+
+10. Warnings / Case Management
+- Warning categories, reason required, severity, points, expiration, active warning count policy, thresholds and exact action/duration, reset/retain counts on escalation, duplicate prevention, DM template, staff-only notes, approved staff role, edit/revoke reason, appeal linkage, notify user, log and history retention.
+- Cases: guild-scoped monotonic case ID, type, target and actor, reason, duration, start/end time, status, active sanction, related event/evidence reference, case visibility, edit reason/title/notes, revoke/reverse supported action, reopen, search/filter by status/date/actor/member/type, pagination, export authorized subset, retention and redaction; append immutable audit entries for changes. Do not equate warning count to active punishments accidentally.
+
+11. Logs / Audit History
+- Independent toggles + destination channel for message delete/edit/bulk delete; member join/leave/update; roles added/removed/create/update/delete; channels create/update/delete; voice join/leave/move/mute/deafen when observable; guild settings; bans/unbans; webhooks; invites; emojis/stickers; threads; moderation cases; verification; security incidents; role panels; tickets; giveaways; automation; economy; command usage; dashboard saves and external operation outcomes.
+- Per category: log level, format/template, plain/embed, inclusion of actor, target, IDs, before/after, timestamps, jump link, attachments metadata (not indefinite copied files), content logging opt-in, bot/webhook ignore, excluded channels/roles, redact sensitive values, batch/aggregation window, retention, rate-limit cap, fallback DB-only if destination unavailable, test message. Never send private-channel content into broader-visible log channels; validate audience equivalence or redact. Unknown audit actor displayed honestly. Message cache/intent limitations visible.
+- Dashboard audit table: revision, author, source (web/command/event/worker), action, target, timestamp, before/after redacted diff, request/correlation ID, outcome, filters, export, pagination, detail drawer, retention. Audit logs are append-only to ordinary staff; restricted privacy deletion follows policy and leaves non-sensitive tombstone.
+
+12. Auto Delete / Auto Purge / Slowmode
+- Auto-delete rule: target channels, event (message new/edited), age timer, content or attachment type, include/exclude bots/webhooks, role filters, skip pins/replies, allow exceptions, maximum deletion count per window, optional warning, repeat handling, dry-run, log, safe cancel. Persist timers and revalidate latest message eligibility at deletion.
+- Auto purge schedule: channel, recurrence/timezone, maximum messages per run, age min/max, filters, pinned preservation, preview, missed-run skip, audit, permission checks; disabled by default and no destructive backlog after outage.
+- Slowmode rule: channel(s), manual/auto, delay, message velocity threshold, rolling time, activation/deactivation hysteresis, max duration, restore old value, exclude staff only where supported, log and announcement, emergency override, avoid repeated no-op updates.
+
+07. SOCIAL FEEDS
+
+- Preserve YouTube and Twitch. Add optional provider adapters for supported RSS/Atom, Reddit, Bluesky, GitHub releases, and other creator services from earlier parts only when their authorized APIs/feeds support the requested data. Do not fabricate support for Kick/TikTok/artist releases or promise unrestricted platform scraping. Show unsupported provider/capability and setup path.
+- Each subscription: provider, channel/creator/account identifier and URL, feed type (upload/live/short/premiere/stream start/end/new post/release where observable), destination channel, message template, thumbnail toggle, link button toggle, allowed mentions (default none), notify role, minimum interval, topic/title include/exclude, language if available, schedule quiet hours/timezone, delivery delay, role/channel restrictions, duplicate suppression window, first-sync policy (future only by default), optional existing item preview, max posts per interval, retries/backoff, status, last checked, next check, last published event, last error, pause/resume, test preview, disconnect and delete.
+- Webhooks must verify provider signatures/challenges and replay window; fallback polling with per-provider limits, ETag and cache where supported. Official authentication/API keys stored only in server secret storage. Do not expose private creator credentials. Deduplicate provider+creator+event ID before publishing. Persist cursor, delivery state and posts already sent. Correctly distinguish upcoming/live/ended information; do not send old content as new after restart. Handle redirects and RSS XML safely (disable external entities, cap response sizes). Provider not configured → needs setup, not fake notifications.
+
+08. UTILITIES
+
+- LoveCalc: enabled, response mode, fictional randomized or deterministic-for-pair score clearly entertainment only, template, allowed channels/roles, cooldown, opt-out, consent for public mention, no sensitive inference about real relationships.
+- AFK: reason length, timeout/expiry, auto-clear on message, ignore commands, return message, mention reply cooldown, scope per guild, privacy, allowed channels, admin clear reason. No storing private message content.
+- Teams: min/max team size, number of teams, random/balanced based on explicitly selected criteria, role/channel participant source, opt-in, team label, output visibility, shuffle and reroll, no sensitive profiling. Roll/coinflip/color/ping/info/avatar/banner/banner availability and help: per-command enabled, scope, cooldown, range options, style, permissions, ephemeral response and media limits.
+- Animal images/memes/jokes/roasts/compliments/wanted: each independent command toggle, authorized provider, safe-for-work rating, language, category, cooldown, output template, allowed channel, mention policy, cache/max attempts and fallback. No personally targeted hateful or abusive outputs, no fake content or unsafe remote embeds. Use properly licensed sources; report provider failure.
+- Color role: allowed palette or approved HEX range, role naming template, max generated roles, per-user one color role, choose existing/create if allowed, protected roles, cleanup unused Nexus-generated roles with confirmation/policy, cooldown, log.
+- Mini-games: separate Tic-Tac-Toe, RPS, Connect Four, word guessing, trivia, 8ball, /td and each added game; enabled, bot/multiplayer mode, invite acceptance required, participant limits, turn timer, idle expiry, difficulty, round count, random seed policy, channel scope, game cooldown, concurrent sessions, result message template, virtual rewards cap, opt-out, history retention, forfeit/replay and restart recovery. Define /td explicitly as a non-explicit community-safe Truth or Dare game with skip and no dangerous/sexual/harassing prompts. Validate turn/actor/message/custom ID; prevent stale button actions and duplicate payouts.
+- New utilities: reminders/timers (content, time/timezone, repeat, destination, opt-in; snooze/cancel), bookmarks (private by default, authorized message link only, delete/export), channel/emoji/role info, server invite info based on permitted data, uptime/health, user-configurable help category, AFK list privacy, translation optional provider with configured consent/privacy and safe length.
+- Audit utility uses same authoritative security audit service, not another hidden source of truth; add export format JSON/CSV, date filters, redacted content and restricted access. No secrets in exports.
+
+09. ECONOMY ENGINE
+
+All balances, losses and rewards are fictional, free, nonconvertible virtual points tied to a guild and cannot be purchased with money, cashed out, transferred between unrelated servers, tied to crypto/NFTs, or redeemed for money/real-value goods. No real-money betting, payment integration, or external gambling. Keep chance-based games off by default, provide explicit virtual risk/cap settings, disable for communities that disallow them. Preserve original game command names while offering non-wager mode. Bank and inventory are game features, not financial services.
+
+1. Master Settings & Currency
+- Enabled, currency singular/plural, symbol/custom emoji, formatting, integer precision (prefer integer points), starting wallet, starting bank, maximum wallet, maximum bank capacity, cap behavior (reject or documented safe clamp), initial grant policy (once per member/guild even after rejoin), reset policy, member opt-out, economy channel(s), blocked channels, allowed/blocked roles, moderator/economy manager permissions, log channel, ledger retention, transaction display visibility, leaderboards opt-in, user privacy.
+- Wallet/Bank: deposits enabled, withdrawals enabled, min/max amounts per operation, daily transfer cap, bank unlocked roles/levels, bank capacity upgrades, upgrade cost, optional game-only bank bonus with capped schedule and fixed rounding, transfer fees toggle/amount/percentage, allow all amounts, safe cooldown, balance visibility, reset preview, reason required for admin adjustment. No negative balances or hidden fees.
+- Economy season settings: season label, start/end, optional leaderboard archive, migration/starting grant choice, reset subset selection (wallet/bank/inventory/stats independently), snapshot before authorized reset, protected exceptions, confirmation and audit.
+
+2. Earning, Risk & Cooldowns
+- Maintain separate configuration per work, daily, crime, robbery, hunt, fish, weekly and other reward actions: enabled, payout min/max, distribution or weighted reward table, success rate, failure rate as complement, cooldown duration and scope, max uses/session/day, daily payout cap, eligibility role/level, allowed channels, success/failure responses, cooldown response, log, item multiplier, bonus roles, event multiplier, opt-out policy. Validate probability sum and payout bounds; secure randomness server side.
+- Work: occupation/story pool, role-based bonuses, streak bonus bounded, cooldown, no real-work claims.
+- Daily/weekly: reset timezone or rolling interval, claim amount, streak threshold, capped streak reward, grace period, missed claim policy, next claim display, duplicate prevention.
+- Crime: fictional scenarios only; fine min/max, failure result, lockout, maximum loss not exceeding available wallet, safety minimum; disable if server policy. No instructions to commit real crimes.
+- Rob: attacker/target eligibility, target opt-in (default protected), minimum wallet threshold, max steal amount/percent, success probability, victim cooldown/insurance/protected roles, fail fine and max loss, prevent self/alt farming measures based on legitimate in-server signals, explicit notification template, cooldown, audit. Never use real funds or imply real theft.
+- Hunt/fish: fictional collection tables, rarity levels and weights, rewards, equipment requirements, item durability, location/category selection, catch limit, sell values, cooldown, collection inventory, no real animal harm.
+- Transfer: enabled, min/max, daily sender/receiver limits, fee amount/type, allow gift note, target eligibility, confirmation above threshold, cooldown, self-transfer rejection and abuse controls.
+- Slots/flip/bet: separate enabled switches (default off), free simulation/non-wager default, optional strictly fictional-point mode only, configurable max stake/loss per session/day, min stake, outcome probabilities and published payout multiplier table, cooldown, max plays, opt-out and self-exclusion, no paid entries or cash-out, no pressure or loss-chasing messaging. Do not include exploitative monetization or deceptive probabilities.
+- New points systems: quests/daily challenges (criterion, threshold, reward, claim window, cap, role filters, dedup), redeemable coupon codes for free virtual goodies only (expiry, uses, eligible roles, code security, admin issuance audit), community milestones, achievement bonuses, scheduled limited-time free events, no real-money mechanics.
+
+3. Shop, Role Picker and Inventory Builder
+- Shop settings: enabled, display categories, shop channel, publish panel template, currency display, pagination size, sort, purchase cooldown, max purchases/day, confirmation threshold, default access roles, purchase receipt template, out-of-stock behavior, purchase log, refund policy.
+- Per item: unique ID, SKU/name, description, category, image/icon, enabled/visible, price, price history, finite/unlimited stock, initial stock, per-user lifetime/daily limit, availability start/end, restock interval/quantity/max, required roles/level/items, excluded roles, type (role, role selection, cosmetic, collectible, virtual perk, consumable), quantity, duration, activation policy, stackable toggle and stack max, transferable toggle (virtual only), gift allowed, refund eligibility/window, effect description, template, failure message, priority/order, audit. No arbitrary code as item effects, use allowlisted typed effects.
+- Role picker item: allowed role options individually, display label/emoji, select min/max, single/multi, mutually exclusive groups, keep/remove previous when switching, remove on refund/expiry, activation limits, prerequisites, role hierarchy validation, preview wearer state, target confirmation, optional cooldown per switch. Never sell high-permission roles inadvertently. Track provenance so refund or expiry does not remove unrelated legitimate assignments.
+- Inventory: sorting/filtering, quantity, consumed/uses, acquired date/source, expiry, activation state, equipment slot, active perks, transfer/gift restrictions, use confirmation, duplicate handling, audit, expiration scheduler; admin adjustments require reason and ledger trace.
+- Purchase workflow: validate item revision and active stock, eligibility and balance under transaction lock, reserve stock and record immutable ledger debit + order + outbox atomically. Fulfill Discord role or other effect asynchronously; mark pending → fulfilled/failed, compensate/refund once for permanent failure, restore stock appropriately, expose receipt and operation ID. Never charge twice on repeated interactions. Never hold a DB transaction open while waiting for Discord API.
+- New shop features: catalog bundles with explicit components and quantities, discount rules (percent/fixed, start/end, eligibility and cap), restock notifications opt-in, saved carts only if implemented with reservation expiry; item image library; admin shop publish and refresh actual Discord panel.
+
+4. Member Economy, Ledger, Admin & Leaderboards
+- Member detail: authorized lookup, wallet/bank, lifetime earned/spent, inventory, cooldowns, eligible perks, activity status and privacy, transaction search, date/type/amount/correlation filters, pagination, export redacted data, admin credit/debit/reset/adjust with amount reason and confirmation; reversal must be compensating transaction, not editing history.
+- Ledger fields: guild_id, transaction_id, idempotency key, account/user ID, type, signed amount, currency version, before/after, reference type/ID, actor/source, timestamp, status, metadata and reversal link. Balanced internal account movements where appropriate; use constraints, deterministic lock ordering or appropriate isolation and retry serialization failures; verify wallet/bank never negative, inventory stock never negative, preserve audit history.
+- Leaderboard: wallet/bank/combined rank mode, exclude bots/opt-out/departed, role filter, period, tie rule, page size, public visibility, refresh cache, season summary, optional virtual role reward, audit. Aggregate economy dashboard: virtual currency supply, earned/spent history, item demand, pending purchase count, refund total, anomalies and last updated. Never display fabricated chart data.
+- Admin safety: elevated capability for bulk adjustments/reset, target preview, explicit caps, separate confirmation, snapshot/backup references, duplicate prevention, action result and rate limits. Configure anomaly thresholds for repeated transfers/rewards, daily issuance cap, admin notification and review; do not automatically punish users based on uncertain patterns.
+
+PART 16 — EXTRA GLOBAL PLATFORM CAPABILITIES
+
+1. Advanced Message Builder Upgrade (all supported features)
+- Preserve every field in Parts 03 and 08. Add explicit content mode; per-message, per-embed and per-field counters; title/description/author/footer character limits, aggregate embed limits, variable-expanded payload validation before sending, image alt/descriptions where supported, URL and attachment validation, invalid field highlighting, preview theme, drag/drop reorder for fields/embeds, duplicate/copy individual blocks, collapse sections, undo/redo local draft.
+- Component builder: supported Discord buttons (label, style, emoji, URL for link buttons, opaque action ID for interactions), select menus (placeholder, min/max, options/labels/descriptions/emoji), supported modal mapping, action row layout according to current API. Separate component message formats if API does not allow mixing with embeds; validate current limits and incompatibilities. No fake click handlers. Registered actions route to authorized existing services; disable expired/archived actions. Persist component ownership and ID mapping, rehydrate after restart.
+- Safe media library: per-guild upload ACL, content type and magic-byte validation, upload/pixel/size quotas, safe filenames, storage IDs, asset references, preview/crop, permission-scoped reuse, delete dependency warnings, no executable formats or unsafe SVG/HTML, metadata stripping where appropriate. Images delivered via approved storage or Discord attachments; no leaking temporary/private links.
+- Markdown toolbar, variable autocomplete, mention picker, emoji picker, channel/role/member token rendering; store mention IDs not display strings, default allowed_mentions empty, explicitly approved mentions only, never let user-controlled variable text turn into a ping. Escape untrusted fields. Plain message and embed modes share canonical typed payload with renderer. Reject unsupported JSON fields, no eval.
+- Preview uses sample or authorized live entity contexts, per-variable availability and fallback. Show unresolved variables before Save, validate at runtime after resolution; choose missing value policy (omit/fallback/error) per supported variable, never raw undefined. Preview resolved length. Render safe Markdown/URLs to prevent XSS. Send test uses explicit sandbox/target and never triggers production workflow by default.
+
+2. Dynamic Variable Registry Extensions
+Keep all original variables and add documented, typed, context-only values: {guild.id}, {server.icon}, {server.createdAt}, {user.displayName}, {user.joinedAt}, {user.createdAt}, {user.accountAge}, {channel.id}, {role.id}, {message.id}, {message.createdAt}, {event.id}, {event.type}, {event.url}, {ticket.status}, {ticket.category}, {ticket.assignee}, {ticket.createdAt}, {giveaway.id}, {giveaway.entries}, {giveaway.endTime}, {form.name}, {form.status}, {case.type}, {case.status}, {case.createdAt}, {moderator.id}, {target.id}, {heat.score}, {rule.name}, {incident.id}, {verification.status}, {transaction.id}, {transaction.type}, {item.quantity}, {inventory.count}, {xp.nextLevel}, {xp.progress}, {level.previous}, {leaderboard.position}, {creator.url}, {feed.publishedAt}, {game.score}, {schedule.nextRun}, {date.now}, {time.now}, {timezone}, {nexus.version}.
+- Provide aliases for equivalent original keys, not duplicates producing inconsistent values. Define data type (string/number/mention/timestamp/link), sensitivity, valid contexts, fallback, escaping and formatting. Optional safe formatting modifiers (timestamp styles, number/date formats) through whitelisted parser; no arbitrary functions or template code. Limit substitution depth/total length and validate post-render. Never expose secrets, private ticket responses or sensitive audit data outside authorized context.
+- Provide searchable variables reference page grouped by module, descriptions, sample values, copy chips, context flags and actual availability; use same source for help docs, preview and runtime.
+
+3. Global Activity Center and Scheduler
+- Activity center for authorized users: recent config changes, Discord sync, moderation incidents, sends, scheduled jobs, ticket events and economy fulfillment; filters by module/status/date, read/unread, severity, correlation ID, details, retry for safe failed jobs and actionable links. Notifications preferences per type/severity, dashboard-only/in-Discord where authorized, quiet hours, digest.
+- Durable scheduler: DB job ID, guild, type, payload schema, next_run UTC, schedule timezone, recurrence and DST semantics, status, retry count, idempotency key, lease, last attempt/result, expiry, priority; claim atomically, low-cost poll, recovery on restart, recurring jobs computed without accumulating duplicates. Missed run policy skip/coalesce/run once; avoid mass notifications or destructive catch-up. Support upcoming table, history, pause/resume/cancel, reschedule, preview and retry.
+- Global search and command directory: actual registry with feature tags, permissions, options, examples, context and availability. Help command and web docs from same registry. Search only authorized items.
+- Localization: default English, language picker with fallback and scalable translation dictionaries, locale-safe date/time/number formatting; preserve user-authored templates, avoid translating automatically, missing string fallback.
+
+4. Expanded command catalog and command-to-dashboard parity
+Retain every original command and alias. Add the following slash command families with subcommands where API limits permit, and equivalent dashboard actions for authorized staff. Use the existing command files or add a focused command module without duplicating domain logic:
+- /welcome preview, /announce send, /template list, /template preview, /tag get/list, /custom run, /autoresponder list, /schedule list/cancel, /poll create/results/close, /suggest submit/status, /remind set/list/cancel.
+- /ticket open/claim/unclaim/add/remove/rename/priority/close/reopen/transcript, /giveaway start/end/reroll/list, /form open/status, /event list/rsvp/cancel; staff publishing and lifecycle operations require capability checks and explicit target.
+- /role panel, /role request, /role approve/deny, /temprole add/remove/list, /faction join/leave/list, /voice lock/unlock/permit/reject/limit/name/transfer, /birthday set/view/remove, /rep give/view, /achievement list, /stats view, /starboard info.
+- /mod case/list, /warn edit/revoke, /report submit/status, /appeal submit/status, /security status/incident, /quarantine apply/release, /lockdown start/end/status, /verify status, /backup create/list/preview, /restore preview/status, /permit list/revoke, /automod preview. Consequential commands follow the same confirmation and authorization policy as the dashboard; restoration execution is explicitly scoped and confirmed. Rescue keys never echoed publicly.
+- /economy profile, /balance, /daily, /weekly, /quest list/claim, /shop browse, /inventory view, /item gift/use, /bank upgrade, /economy transactions, /economy adjust, /season info; preserve original aliases (bal, give, credit, debit, richlist, baltop) and behavior. All virtual currency and chance-based game constraints in Part 15 apply.
+- /settings view and selected safe /settings set actions, /nexus status, /nexus setup, /nexus sync, /privacy preferences/export/delete, /feed list/status, /uptime, /channelinfo, /emojiinfo, /bookmark save/list/remove, /help search.
+- For each command or subcommand generate a registry row specifying option name/type, required vs optional, typed min/max/choices, autocomplete source, default permission, bot capability, cooldown, response visibility, enabled flag, guild/role/channel restrictions, execution service, audit classification and documentation example. Keep Discord interaction acknowledgement and deferred response handling correct, acknowledge autocomplete differently, never acknowledge twice, and check current authorization for each subsequent button/modal step.
+- New commands are not decorative: implement their services and actions; if a sensitive configuration is safer via authenticated dashboard, slash command routes to that actual authorized workflow rather than implementing an unsafe direct mutation. Provide a clear reason for API-limited commands and closest supported alternatives.
+
+PART 17 — DATA MODEL, FILE DICTIONARY EXTENSIONS, PERFORMANCE AND SECURITY
+
+1. Database design
+PostgreSQL migrations versioned and repeatable through a migration runner, not "CREATE TABLE" on every handler. Preserve original table data with additive or safe staged migrations; do not automatically drop columns/tables, reset database or overwrite old configs. Backup and document migration reversibility before destructive operations. Use foreign keys, unique constraints, CHECK constraints, indexes, cursor pagination, guild-scoped composite keys. Snowflakes are strings / appropriate exact type, never JS Number. Store JSONB only for versioned flexible config/templates with strict schema, relational tables for records needing queries/constraints. Use UTC timestamp and created/updated actor.
+
+Minimum logical entities (may normalize into related tables):
+- guilds, guild_resources (or role/channel/etc dedicated snapshots), guild_members minimal lookup where approved, guild_capabilities, guild_settings, module_settings, config_revisions, dashboard_grants, command_settings, custom_commands, command_deployments, oauth_sessions, encrypted integration_credentials, sync_state, operations, outbox, scheduled_jobs, idempotency_keys, audit_events, notification_preferences.
+- message_templates, media_assets, message_drafts, scheduled_messages, message_deployments, automation_rules/executions, autoresponders, auto_thread_rules/mappings, sticky_rules/deployments, tickets/panels/categories/participants/events/transcript_refs, giveaways/entries/draws, forms/questions/versions/submissions/reviews, calendar_events/reminders, tags, polls/votes, suggestions/votes.
+- xp_accounts, xp_events or bounded aggregate, level_rewards, stats_buckets, voice_sessions, temp_voice_rooms, stat_channels, starboard_entries, birthdays, voice_text_mappings, role_rules, role_panels/options/deployments, timed_roles, persistent_role_records, role_requests, factions/members, achievements/progress, reputation_events.
+- moderation_cases/events, warnings, automod_rules/hits, heat_state, security_rules/incidents, quarantine_records, verification_sessions, lockdown_records, snapshots/snapshot_assets, restore_jobs, permits, rescue_key_hashes, reports, appeals, log_rules, deletion_rules.
+- feed_subscriptions/cursors/events/deliveries, afk_records, game_sessions/turns, reminders, economy_accounts, economy_ledger, currency_settings, economy_action_settings, economy_cooldowns, shop_items/stock, orders/fulfillment, inventory_items, role_entitlements, quests/progress, seasons.
+- Tables must be tied to actual workflows, not created as empty vanity models. Composite uniqueness: guild+resource ID, guild+module+key, guild+revision, interaction/event idempotency key, guild+provider+subscription+event ID, guild+source_message for starboard, order and transaction reversal uniqueness; apply constraints appropriate to each actual cardinality.
+- Encrypt secrets and sensitive private evidence at rest when needed; use versioned encryption key IDs, rotation plan, backup encryption and secret manager/env. Data retention jobs delete/anonymize by class; preserve minimal auditable metadata when lawful. No storing OAuth tokens, member DMs, sensitive message contents or provider secrets unnecessarily. Backups inherit access/retention policy.
+
+2. Required architectural extensions when implementing respective features
+Keep all file names and directories from Part 09. Additional examples (adapt to real repository, avoid duplicate implementations):
+  bot/global_addons/config_registry.js — stable feature and setting descriptors.
+  bot/global_addons/config_service.js — validated versioned reads/writes and cache invalidation.
+  bot/global_addons/discord_capabilities.js — API/intents/permissions/hierarchy checks.
+  bot/global_addons/discord_resources.js — live resource fetch/sync/reconciliation.
+  bot/global_addons/message_validator.js — canonical message schema/limits.
+  bot/global_addons/component_router.js — persistent interaction routing and idempotency.
+  bot/global_addons/job_scheduler.js — durable job scheduling/leases.
+  bot/global_addons/operation_worker.js — outbox/action dispatch/ack/retry.
+  bot/global_addons/audit_service.js — redacted immutable change and action records.
+  bot/global_addons/safe_url.js — controlled external requests and URL validation.
+  bot/global_addons/event_dedupe.js — deduplicated gateway/interaction/provider events.
+  bot/features/ submodules — only split feature files when necessary, preserve original exports/entrypoints for imports.
+  dashboard/api/middleware/ — session auth, guild authorization, validation, CSRF, rate limits, structured errors.
+  dashboard/api/ additional module routes — resources, config, sync, operations, messaging, roles, engagement, moderation, security, feeds, utilities, command registry and audit. Route handlers delegate shared services.
+  dashboard/interface/shared/ — form_renderer_ui.jsx, guild_resource_picker_ui.jsx, save_bar_ui.jsx, sync_status_ui.jsx, permission_notice_ui.jsx, workflow_builder_ui.jsx, component_builder_ui.jsx, schedule_picker_ui.jsx, empty_error_ui.jsx, confirm_dialog_ui.jsx, audit_diff_ui.jsx, theme tokens and shared accessible UI controls.
+  dashboard/interface/pages/ — existing nine page entrypoints remain; subpages/routes for feature catalog, setup, sync, activity, collections and detailed forms.
+  data/schemas/ — versioned configuration and payload schemas, migration definitions; data/templates/ — default presets, messages and locales; data/assets/ — original licensed assets.
+  docs/ — settings catalog, command registry/reference, deployment, permissions/intents matrix, capability limitations, operational runbook, API contracts, data retention, migration/dependency inventory.
+  Dockerfile / compose.yaml / deployment configuration — only at applicable development stage.
+No artificial folder fragmentation. Separate pure domain logic from Discord transport and React UI. API and bot must import same validators and use the same transactional services. If processes are separate, communicate through protected database/outbox/IPC rather than exposing public internal bot controls. Do not start duplicate gateway connections accidentally from Express imports.
+
+3. Threat model and privacy
+- Strict authorization on object IDs in all routes and subscriptions. Prevent IDOR, cross-guild data leaks, OAuth account confusion, session fixation, CSRF, XSS, SSRF, unsafe file uploads, injection, untrusted JSON prototype pollution, regex denial-of-service, unauthenticated webhooks, overbroad CORS, callback replay, stale role grants, privilege escalation and insecure exports. Use parameterized SQL, schema validation/allowlists, safe HTML rendering, CSP, CSRF tokens, TLS, origin allowlist, secure cookies, request limits, redaction and dependency pinning/updates. Never put tokens or secrets in client bundles, URLs, logs or Git.
+- Rate-limit by endpoint, user, guild and global capacity, distinguish authorized administrative actions from normal reads. Handle abusive rule creation, command/deploy or message spam with quotas and idempotency. Apply Discord HTTP/gateway rate limit handling via supported library mechanisms. No token rotation to evade limits.
+- External HTTP: allow supported provider endpoints, parse redirects safely, block private/link-local addresses including IPv6/encoded variants, recheck DNS on redirects, enforce size, timeout, MIME and response limits. Do not evaluate code from messages, templates, webhooks or remote content.
+- Permission matrix: list required bot permissions and privileged intents for every feature and lower-privilege alternatives. Before enabling, show missing capabilities and exact instructions, never instruct all installations to use Administrator. Permission changes show impact and affected settings. Restrict mass actions and owner-only operations. No user tokens, scraping, self-bots, login automation or bypass.
+- Verify relevant current Discord documentation and pinned library versions before implementation, especially interactive components, native AutoMod, profile properties, linked roles, onboarding, scheduled events, presence, bulk actions and guild-level limitations. Never claim a feature is supported solely because it appears in another bot.
+
+4. Performance and operations
+- One pool configuration, prepared parameterized queries, indexes for guild/active status/revision/date, cursor pagination, batch upserts, avoid N+1 and large unbounded arrays. In-memory cache versioned per guild/module; invalidate with DB notifications/outbox or distributed cache only if justified, always permit DB fallback. Bounded memory, caches TTL, cold start and reconnect.
+- Horizontal scaling: shard-aware event ownership and capability state, queue concurrency per guild and feature, leases/fencing, distributed cooldowns where required, idempotent handlers, avoid duplicated scheduled jobs, graceful drain, readiness only when database and required services are usable. Do not introduce Redis/MongoDB unless a concrete workload warrants it; if added, document data authority.
+- Structured logs with request/guild/operation correlation, redact secrets and private content; metrics for gateway health, reconnect, rate limits, handler latency/errors, queue depth/age, delivery lag, DB latency/pool exhaustion, Discord apply failure %, sync freshness, auth failures and resource utilization. Dashboard displays sanitized metrics, platform operator diagnostics separately.
+- Deployment: pinned supported Node.js/npm versions, production build, same-origin reverse proxy where appropriate, HTTPS, health/readiness endpoints, process restart policy/backoff, volumes/backup storage, migrations as controlled process, environment examples without real credentials, secret rotation, Docker non-root processes and minimal network access, backup and restore runbook, rollback/redeploy procedure. Separate development/test/production Discord application and DB environments; never test destructive actions on real production guilds.
+
+PART 18 — COMPLETE EXECUTION MATRIX AND RELEASE ACCEPTANCE
+
+Do not treat this expanded prompt as a plan-only deliverable. The implementation agent receiving it is responsible for actual source files, full working dashboard and bot, not just a conceptual answer. Work through the original 18 development steps with these additions inserted at their logical dependency points.
+
+Augmented roadmap mapping:
+- Steps 01–03: inventory and preserve project, root setup, actual bot bootstrap, migrations, guild-keyed schema, settings registry, durable operations and resources data model.
+- Steps 04–05: shared config/permissions/cooldowns/variables, reusable message/attachment/component validator and preview editor, persistence of component metadata and shared renderer.
+- Steps 06–12: all original feature modules plus corresponding new catalog settings, persistent collection CRUD, command/event integration, scheduler/outbox, provider adapters and per-feature status. Build each feature vertically (schema → service → event/command → API contracts → future UI mapping) rather than unrelated stubs.
+- Steps 13–14: secure OAuth/session, guild discovery, resource snapshot/reconciliation, protected REST APIs and streaming updates, permission/capability diagnostics.
+- Steps 15–16: original nine dashboard categories plus subpages, blue-glass theme, actual selectors, feature controls and builder integration, draft/conflict/save/apply workflow, command manager and operations center. No lost original settings. Verify every route and every UI action resolves a real endpoint.
+- Step 17: copy completed project to dedicated testing project (per owner instruction); add and run formal test files/scripts there, not in main deliverable. Report actual test evidence. Fix main source based on findings and re-run in copied project. Any missing live credentials or external provider config must be labelled blocked/not tested (not fake pass).
+- Step 18: production deployment artifacts and docs, environment separation, migration/backup/rollback, monitoring, least-privilege permissions, operational readiness report.
+
+Acceptance matrix: for each individual feature and setting, record setting key, UI route/control, default/current value, schema and migration, API method/permission/validation, service consumer, Discord event or command, external effect, state-sync mechanism, failure behavior, documentation and verification result. Required settings without a consumer are incomplete. Required API calls without UI wiring are incomplete. Required commands without registration or permission handling are incomplete. A feature disabled by default is still fully implemented and configurable.
+
+End-to-end acceptance scenarios (execute formally in copied test project, including isolated Discord test guild where authorized):
+1. Login, logout, expired session, failed callback, CSRF invalid, user with no guilds, authorized vs unauthorized guild, installed vs not installed, bot removal/rejoin, staff role revoked while dashboard is open, permission change mid-action.
+2. Initial real guild bootstrap; role/channel rename, delete, moved category, role hierarchy reorder, reconnect or unavailable guild; selectors update and invalid references flagged without wrong substitution.
+3. Configure each module via UI; reload/restart and verify DB and displayed saved value; actual Discord event or command consumes new revision; command-origin config change appears in dashboard; two browser editors produce conflict resolution; offline save pending, bot recovery apply, failed Discord action shows error, retry without duplicate effects.
+4. Embed builder supports content/embeds/fields/assets/variables/components; boundary lengths, expanded lengths, invalid URLs, unsupported formats, unknown variables, mention safety, preview and explicitly authorized test send. Persistent component still works after restart; stale or unauthorized button fails safely.
+5. Welcome event triggers configured message; auto responders avoid loops; scheduled message survives restart; ticket panel creates one protected ticket and transcript; concurrent duplicate click; close/reopen; giveaway draws unique eligible winners once; form review permissions; calendar timezone/DST; tag/custom command permissions; workflow dry-run and actual execution.
+6. XP cooldown and anti-spam; rank reward role hierarchy; leaderboard privacy; temporary voice room restart and cleanup; counter update no redundant rename; starboard threshold/dedup/reversal; birthdate privacy; persistent/temporary/auto/reaction roles and provenance.
+7. Moderation case reason/permissions/hierarchy; audit actor unknown; warning threshold; timeout length; purge boundaries/pins; automod rules independent and exempt scopes; raid simulation; anti-nuke monitor/attribution; quarantine/release partial operation; backup scope and dry-run; restore mapping and recovery; panic lock/restore conflicts; verification replay/expiry; rescue key expiry/reuse; report/appeal privacy.
+8. Feed provider credentials missing; invalid webhook signature; polling retry; duplicate events; provider outage and first-sync no old spam. Fun/media provider failure; AFK expiry; multiplayer turn race and stale buttons.
+9. Concurrent deposits/withdrawals/purchases/transfers and duplicate interactions; insufficient funds and depleted stock; integer precision; purchase pending and compensation exactly once; inventory expiry/role removal provenance; economy reset preview; member privacy and opt-outs.
+10. Security tests: cross-guild read/write/delete and event stream, IDOR, malicious JSON/HTML/template/regex/upload, URL redirect/private IP, OAuth redirect replay, stale privileges, invalid revisions, token exposure in build/logs, signed webhook replay, permission bypass, unauthorized role assignment. Do not use real user secrets or production data in tests.
+11. Responsive and accessibility: mobile/tablet/desktop, 200% zoom, keyboard navigation, form focus, contrast, reduced motion, touch targets, loading/empty/error/resume, unsaved change guard, page refresh/deep link, page authorization and disabled reason. Verify there are no inert controls and no stale cross-guild selections.
+12. Operations: restart mid-job, lost gateway reconnect, DB failure, external 403/404/429/5xx, job lease expiry, old revision after newer save, outbox duplication, backup restore rehearsal, graceful shutdown, bounded memory, queue and rate-limit behavior. Check actual logs and report measured results rather than unsupported performance promises.
+
+Definition of done:
+- All original prompt requirements and this expansion are traceable to implemented source or an honestly documented platform limitation with supported alternative; no feature is quietly cut.
+- Nexus has distinct dark-navy/blue-glass branded dashboard, every genuine setting editable independently, live Discord resources and per-guild data isolation.
+- Saving settings persists valid revisions and updates actual bot behavior; application status distinguishes saved, pending, applied and failed.
+- Real actions (commands/events/automation/jobs/components) use same services as dashboard, durable state, permission guards and audit trails.
+- Formal copied-environment testing results, remaining external configuration requirements, exact run/deploy instructions, full file tree and complete production source are delivered. No placeholders or claimed success without evidence.
+- Before final handoff, compare the original prompt requirement inventory to the project inventory. Include complete architecture/file dictionary, commands list, settings catalog, API contract, permission/intents matrix, known capability limitations, migration/backup runbook and setup steps. If any requirement remains blocked, state exactly why, which files are affected and the authorized next step. Never pretend to have completed unsupported or untested live functionality.
+
+FINAL PRIORITY: functional completeness, safe Discord integration, reliable synchronization and durable persistence are more important than speed or superficial visual similarity. Nexus — One Bot. Complete Server Management.

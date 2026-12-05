@@ -1,0 +1,14 @@
+import {MongoClient} from 'mongodb';
+import {randomUUID} from 'node:crypto';
+import {schema,validators} from '../../data/schemas/mongo.js';
+import {createOps} from './db_operations.js';
+let client,db,dispatch;
+export function getDatabase(){if(!db)throw Error('Database not connected');return db}
+export async function migrate(){if(db)return;const uri=process.env.MONGODB_URI;if(!uri)throw Error('MONGODB_URI required');client=new MongoClient(uri,{maxPoolSize:15,serverSelectionTimeoutMS:10000,connectTimeoutMS:10000});await client.connect();db=client.db(process.env.MONGO_DB??'nexus');const hello=await db.admin().command({hello:1});if(!hello.setName&&hello.msg!=='isdbgrid')throw Error('MongoDB replica set or Atlas is required for atomic transactions');for(const [name,indexes] of Object.entries(schema)){try{await db.createCollection(name,validators[name]?{validator:validators[name]}:{})}catch(e){if(e.code!==48)throw e}for(const {keys,options} of indexes)await db.collection(name).createIndex(keys,options)}await db.collection('migrations').updateOne({version:1},{$setOnInsert:{version:1,applied_at:new Date()}},{upsert:true});dispatch=createOps(db)}
+export const q=(name,args=[])=>{if(!dispatch||!Object.hasOwn(dispatch,name))throw Error('Unknown database operation: '+name);return dispatch[name](args)};
+export async function tx(fn){return client.withSession(async session=>session.withTransaction(async()=>{const operations=createOps(db,session);return fn((name,args=[])=>{if(!Object.hasOwn(operations,name))throw Error('Unknown transactional database operation: '+name);return operations[name](args)})},{readConcern:{level:'snapshot'},writeConcern:{w:'majority'},readPreference:'primary',maxCommitTimeMS:10000}))}
+export async function ensureGuild(g){await q('guild.ensure',[g.id,g.name])}
+export async function audit(g,actor,action,details={},query=q){await query('audit.create',[g,actor,action,details])}
+export async function leaseRuntime(){const owner=randomUUID(),leases=db.collection('runtime_leases'),key='nexus-runtime';let row;try{row=await leases.findOneAndUpdate({_id:key,$or:[{expires:{$lte:new Date()}},{owner}]},{$set:{owner,expires:new Date(Date.now()+30000)}},{upsert:true,returnDocument:'after'})}catch(e){if(e.code===11000)throw Error('Another Nexus runtime is active');throw e}if(row?.owner!==owner)throw Error('Runtime lease unavailable');return {renew:async()=>{const r=await leases.updateOne({_id:key,owner,expires:{$gt:new Date()}},{$set:{expires:new Date(Date.now()+30000)}});return !!r.matchedCount},release:()=>leases.deleteOne({_id:key,owner})}}
+export async function closeDatabase(){if(client)await client.close()}
+export async function mongoTx(fn){return client.withSession(session=>session.withTransaction(()=>fn(db,session),{readConcern:{level:'snapshot'},writeConcern:{w:'majority'},readPreference:'primary',maxCommitTimeMS:10000}))}

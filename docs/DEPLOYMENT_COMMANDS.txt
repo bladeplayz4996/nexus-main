@@ -1,0 +1,11 @@
+NODE HOST / PANEL
+Build command: npm ci && npm run build
+Start command: npm start
+Set MONGODB_URI, MONGO_DB, DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, PUBLIC_URL in the hosting environment.
+PORT can be provider-assigned.
+MongoDB Atlas or a replica set is required; see README.
+
+DOCKER COMPOSE (local evaluation)
+Build command: docker compose build
+Start command: docker compose up -d
+Configure .env first.

@@ -1,0 +1,12 @@
+import {applyRewards} from './rank_rewards.js';
+import {config} from '../global_addons/config_service.js';
+import {q,getDatabase,tx} from '../global_addons/db.js';
+import {roleSafe} from '../global_addons/permission_guard.js';
+import {levelOf} from '../commands/leveling_cmds.js';
+import {renderMessage} from '../global_addons/embed_renderer.js';
+import {context} from '../global_addons/variable_parser.js';
+import {send} from './automod_logs_feature.js';
+export function eligible(c,member,channel){return !c.excludedChannels.includes(channel)&&!c.excludedRoles.some(r=>member.roles.cache.has(r))}
+export function bonus(c,member,channel,gain){return Math.floor(gain*((c.bonusChannels.includes(channel)||c.bonusRoles.some(r=>member.roles.cache.has(r)))?c.multiplier:100)/100)}
+export async function award(g,m,channel,gain){if(!gain)return;const c=await config(g.id,'levels'),p=await config(g.id,'engagement_plus');const row=await tx(async query=>{const r=(await query('xp.add',[g.id,m.id,gain])).rows[0];if(p.enabled&&p.periodRankings){const now=new Date(),week=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()-((now.getUTCDay()+6)%7))).toISOString().slice(0,10);await query('xp.period_add',[g.id,m.id,'weekly',week,gain]);await query('xp.period_add',[g.id,m.id,'monthly',now.toISOString().slice(0,7),gain])}return r}),level=levelOf(row.xp);if(level>levelOf(row.xp-gain)){await applyRewards(g,m,level);if(c.announce){const ch=await g.channels.fetch(c.announce);if(ch?.isSendable())await ch.send(p.enabled?renderMessage(p.announcement,context(g,m.user,ch,{level,xp:row.xp})): {content:m.user.username+' reached level '+level+'!',allowedMentions:{parse:[]}})}if(c.rewardRole&&level>=c.rewardLevel&&roleSafe(g,g.roles.cache.get(c.rewardRole)))await m.roles.add(c.rewardRole)}}
+export async function voiceXP(client){for(const g of client.guilds.cache.values()){const c=await config(g.id,'levels'),p=await config(g.id,'engagement_plus');if(!c.enabled||!p.enabled||!p.voiceXP)continue;for(const v of g.voiceStates.cache.values()){const m=v.member;if(!m||m.user.bot||!v.channel||v.selfDeaf||v.deaf||v.channel.members.filter(x=>!x.user.bot).size<2||!eligible(p,m,v.channelId))continue;const interval=Math.floor(Date.now()/60000);const result=await getDatabase().collection('voice_xp_ticks').updateOne({guild_id:g.id,user_id:m.id,minute:interval},{$setOnInsert:{expires:new Date(Date.now()+86400000)}},{upsert:true});if(result.upsertedCount)await award(g,m,v.channelId,bonus(p,m,v.channelId,p.voiceXP))}}}

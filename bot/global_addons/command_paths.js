@@ -1,0 +1,3 @@
+export function commandPaths(commands){const out=[];for(const c of commands){out.push({...c.manifest,name:c.name});function visit(opts,path){for(const o of opts){if(o.type===1)out.push({name:path+'.'+o.name,description:o.description,options:o.options??[]});else if(o.type===2)visit(o.options??[],path+'.'+o.name)}}visit(c.options??[],c.name)}return out}
+export function protectedCommand(name){return ['help','nexus','settings','privacy','nexus.status','nexus.setup','nexus.sync','nexus.rescue-issue','nexus.rescue-use'].includes(name)||name.startsWith('settings.')||name.startsWith('privacy.')}
+export function interactionPath(i){const group=i.options.getSubcommandGroup(false),sub=i.options.getSubcommand(false);return [i.commandName,group,sub].filter(Boolean).join('.')}

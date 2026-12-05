@@ -1,0 +1,18 @@
+import platform from './commands/platform_cmds.js';
+import mod from './commands/moderation_cmds.js';
+import economy from './commands/economy_cmds.js';
+import shop from './commands/shop_cmds.js';
+import leveling from './commands/leveling_cmds.js';
+import games from './commands/games_cmds.js';
+import fun from './commands/fun_color_cmds.js';
+import utility from './commands/utility_cmds.js';
+import {communityCommands} from './features/community_feature.js';
+import {messageCommands} from './features/messaging_events_feature.js';
+import {verificationCommand} from './features/raid_verify_feature.js';
+import {backupCommand} from './features/security_nuke_feature.js';
+import {command,integer,reply} from './commands/common.js';
+import {AppError} from './global_addons/error_logger.js';
+import {q} from './global_addons/db.js';
+const birthday=command('birthday','Save an opt-in birthday without year',[integer('month',1,12),integer('day',1,31)],async i=>{const month=i.options.getInteger('month'),day=i.options.getInteger('day');if(new Date(Date.UTC(2024,month-1,day)).getUTCMonth()!==month-1)throw new AppError('Invalid day');await q("record.birthday.upsert",[i.guildId,i.user.id,JSON.stringify({month,day})]);await reply(i,'Birthday saved. UTC date; no birth year stored.')},0n,'birthdays');
+export const categories={Moderation:mod,Economy:[...economy,...shop],Leveling:leveling,Games:games,Fun:fun,Utilities:utility,Platform:platform,Messaging:messageCommands,Community:[...communityCommands,verificationCommand,backupCommand,birthday]};
+export const manifestCommands=Object.entries(categories).flatMap(([category,commands])=>commands.map(c=>({...c,category})));
